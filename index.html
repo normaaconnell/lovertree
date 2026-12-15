@@ -1,0 +1,2809 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>我们的树 · 一起把它养大</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&amp;family=Noto+Serif+SC:wght@300;400;600;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&amp;family=Noto+Serif+SC:wght@300;400;600;700&amp;family=Courier+Prime:wght@400;700&amp;display=swap" rel="stylesheet"></noscript>
+<style>
+  :root{
+    --display:'ZCOOL XiaoWei','Noto Serif SC','Songti SC',serif;
+    --serif:'Noto Serif SC','Songti SC',serif;
+    --mono:'Courier Prime','Courier New',monospace;
+
+    --paper:#e8d9bd;
+    --paper-hi:#f2e7d1;
+    --paper-dim:#d9c7a8;
+    --ink:#271d13;
+    --ink-2:#57462f;
+    --ink-3:#84715a;
+    --line:#b8a382;
+    --line-soft:rgba(136,112,80,.45);
+    --moss:#5e7050;
+    --sage:#8fa87a;
+    --terra:#ac603a;
+    --blush:#c98f84;
+    --water:#75929c;
+    --gold:#b0864a;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;height:100dvh}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    font-family:var(--serif);
+    font-weight:300;
+    color:var(--ink);
+    background:#221b14;
+    overflow:hidden;
+    overscroll-behavior:none;
+    touch-action:manipulation;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+    user-select:none;
+  }
+  button{font-family:inherit;color:inherit;border:none;background:none;cursor:pointer;touch-action:manipulation}
+
+  .desk{
+    position:fixed;inset:0;
+    background:
+      radial-gradient(70% 55% at 50% 28%,#3b2f23,#1e1811 82%);
+  }
+  .sheet{
+    position:absolute;inset:clamp(6px,1.3vw,18px);
+    background:
+      radial-gradient(110% 70% at 12% -12%,rgba(255,250,236,.5),rgba(255,250,236,0) 44%),
+      radial-gradient(65% 55% at 92% 108%,rgba(150,108,62,.2),rgba(150,108,62,0) 62%),
+      var(--paper);
+    box-shadow:0 26px 60px -18px rgba(0,0,0,.8),inset 0 0 80px rgba(140,102,58,.22);
+    overflow:hidden;
+  }
+  .sheet::after{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    box-shadow:inset 0 0 0 1px rgba(120,96,62,.28);
+  }
+  .grain{
+    position:fixed;inset:0;z-index:30;pointer-events:none;
+    mix-blend-mode:multiply;opacity:.32;
+    background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='0.42'/></svg>");
+  }
+  #fx{position:fixed;inset:0;width:100%;height:100%;display:block;z-index:20;pointer-events:none}
+
+  .app{
+    position:relative;z-index:5;height:100%;
+    display:grid;grid-template-rows:auto minmax(0,1fr) auto;
+    gap:clamp(8px,1.4vh,18px);
+    padding:clamp(14px,2vw,26px) clamp(16px,2.6vw,34px) clamp(12px,1.8vh,20px);
+  }
+
+  /* ---------------- 报头 ---------------- */
+  .masthead{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+  .kicker{font-family:var(--mono);font-size:9.5px;letter-spacing:.22em;color:var(--ink-3);text-transform:uppercase}
+  h1{
+    font-family:var(--display);font-weight:400;color:var(--ink);
+    font-size:clamp(28px,3.1vw,42px);line-height:1.06;letter-spacing:.07em;margin-top:9px;
+  }
+  .titleRule{width:104px;height:7px;margin-top:4px;opacity:.55}
+  .sub{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink-2);margin-top:6px}
+  .sub b{font-family:var(--serif);font-weight:600;font-size:12px;letter-spacing:.04em}
+  .sub em{font-style:normal;color:var(--ink-3);margin:0 6px}
+
+  .mastRight{display:flex;flex-direction:column;align-items:flex-end;gap:11px}
+  .owners{display:flex;gap:8px}
+  .person{
+    display:inline-flex;align-items:center;gap:7px;padding:6px 12px;
+    border:1px solid var(--line);background:rgba(255,255,255,.32);
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-2);
+    transition:.22s ease;
+  }
+  .person svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.4}
+  .person:hover{background:rgba(255,255,255,.6)}
+  .person.active{background:var(--ink);border-color:var(--ink);color:var(--paper-hi)}
+  .mastTools{display:flex;align-items:center;gap:14px}
+  .intimacy{display:flex;align-items:baseline;gap:6px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+  .intimacy b{font-family:var(--display);font-weight:400;font-size:19px;color:var(--ink);letter-spacing:0}
+  .setBtn{
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);
+    border-bottom:1px dotted var(--ink-3);padding-bottom:2px;transition:.2s;
+  }
+  .setBtn:hover{color:var(--ink);border-bottom-color:var(--ink)}
+  .roomChip{
+    display:inline-flex;align-items:center;gap:5px;padding:4px 8px;
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-2);
+    border:1px solid var(--line);background:rgba(255,255,255,.32);transition:.2s;
+  }
+  .roomChip[hidden]{display:none}
+  .roomChip:hover{border-color:var(--ink-2);background:rgba(255,255,255,.55)}
+  .roomDot{width:6px;height:6px;border-radius:50%;background:var(--ink-3);flex:none}
+  .roomChip.connected .roomDot{background:var(--moss);box-shadow:0 0 0 2px rgba(94,112,80,.2)}
+  .roomChip.offline .roomDot{background:var(--terra)}
+  .presenceDot{display:none;width:6px;height:6px;border-radius:50%;background:var(--line);flex:none;margin-left:1px}
+  .online-mode .presenceDot{display:inline-block}
+  .person.partner-online .presenceDot{background:var(--moss)}
+  .person.partner-offline .presenceDot{background:var(--terra);opacity:.75}
+  .journalBtn{
+    display:none;align-items:center;gap:4px;flex:none;
+    font-family:var(--mono);font-size:9px;letter-spacing:.08em;color:var(--ink-2);
+    border:1px solid var(--line);padding:4px 9px;background:rgba(255,255,255,.32);
+    transition:.2s;
+  }
+  .journalBtn:hover{border-color:var(--ink-2);background:rgba(255,255,255,.6)}
+  .journalClose{
+    display:none;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+    color:var(--ink-3);border-bottom:1px dotted var(--ink-3);padding-bottom:1px;
+  }
+  .journalClose:hover{color:var(--ink)}
+  .online-mode .journalBtn{border-color:var(--moss)}
+
+  /* ---------------- 主区 ---------------- */
+  .plateRow{
+    display:grid;grid-template-columns:206px minmax(0,1fr) 232px;
+    gap:clamp(14px,2vw,30px);min-height:0;align-items:stretch;
+  }
+  .card{
+    position:relative;background:var(--paper-hi);align-self:start;
+    border:1px solid var(--line-soft);
+    box-shadow:0 14px 22px -18px rgba(60,40,20,.95),0 1px 0 rgba(255,255,255,.55) inset;
+    padding:16px 15px 14px;
+    transform:rotate(-1.4deg);
+    transition:transform .4s cubic-bezier(.2,.8,.2,1);
+  }
+  .card:hover{transform:rotate(-.3deg)}
+  .journal{transform:rotate(1.2deg);display:flex;flex-direction:column;min-height:0;max-height:100%}
+  .journal:hover{transform:rotate(.2deg)}
+  .tape{
+    position:absolute;top:-10px;left:20px;width:66px;height:18px;
+    background:rgba(160,178,136,.45);
+    border-left:1px dashed rgba(255,255,255,.55);border-right:1px dashed rgba(255,255,255,.55);
+    transform:rotate(-3deg);box-shadow:0 1px 3px rgba(80,60,30,.16);
+  }
+  .journal .tape{left:auto;right:18px;transform:rotate(3.5deg);background:rgba(201,143,132,.4)}
+
+  .cardHead{
+    display:flex;align-items:baseline;justify-content:space-between;gap:8px;
+    padding-bottom:9px;margin-bottom:13px;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .cardHead .en{font-family:var(--mono);font-size:8.5px;letter-spacing:.2em;color:var(--ink-3)}
+  .cardHead .cn{font-size:12px;letter-spacing:.14em;color:var(--ink);font-weight:400}
+
+  .meter{margin-bottom:13px}
+  .mlabel{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:5px}
+  .mlabel span:first-child{font-size:10.5px;letter-spacing:.1em;color:var(--ink-2)}
+  .mval{font-family:var(--mono);font-size:11.5px;color:var(--ink);letter-spacing:.02em}
+  .track{height:6px;background:rgba(160,138,106,.18);border:1px solid var(--line-soft);position:relative;overflow:hidden}
+  .track i{
+    display:block;height:100%;width:0;background:var(--water);
+    transition:width .75s cubic-bezier(.2,.8,.2,1),background .5s;
+  }
+  .track i.n{background:var(--moss)}
+  .track i.b{background:var(--terra)}
+  .meter.low .mval{color:var(--terra)}
+  .meter.low .track i{opacity:.55;animation:blink 1.8s steps(2,end) infinite}
+  @keyframes blink{0%,100%{opacity:.55}50%{opacity:.25}}
+
+  .grow{display:flex;align-items:center;gap:8px;margin-top:2px;padding-top:11px;border-top:1px dotted var(--line-soft)}
+  .grow .glabel{font-size:9.5px;letter-spacing:.14em;color:var(--ink-3)}
+  .grow .track{flex:1;height:3px;border:none}
+  .grow .track i{background:var(--gold)}
+  .grow .gv{font-family:var(--mono);font-size:10.5px;color:var(--ink-2);min-width:34px;text-align:right}
+
+  .rateNote{margin-top:12px;font-size:10px;line-height:2;color:var(--ink-3);letter-spacing:.04em}
+  .rateNote b{color:var(--ink-2);font-weight:400;font-family:var(--mono);font-size:11px}
+  .contrib{margin-top:11px}
+  .cbar{height:5px;display:flex;background:rgba(160,138,106,.18);border:1px solid var(--line-soft)}
+  .cbar i{display:block;height:100%;background:var(--moss);transition:width .7s}
+  .cbar u{display:block;height:100%;background:var(--blush);transition:width .7s}
+  .cnames{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-3)}
+
+  /* ---------------- 图版 ---------------- */
+  .plate{
+    position:relative;display:flex;flex-direction:column;min-height:0;
+    border:1px solid #b6a284;
+    box-shadow:inset 0 0 0 5px var(--paper),inset 0 0 0 6px rgba(182,162,132,.5);
+    padding:13px 16px 8px;
+    background:linear-gradient(180deg,rgba(255,255,255,.24),rgba(255,255,255,0) 40%);
+  }
+  .plateHead{display:flex;align-items:center;gap:12px}
+  .plateHead .pn{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:var(--ink-3)}
+  .plateHead .pn b{font-weight:700;color:var(--ink-2)}
+  .plateHead .rule{flex:1;height:1px;background:var(--line-soft)}
+  .plateHead .lat{font-family:var(--mono);font-size:8.5px;letter-spacing:.16em;color:var(--ink-3);font-style:italic}
+  .scene{position:relative;flex:1;min-height:0}
+  .treeStage{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center}
+  .treeSway{position:relative;height:100%;width:100%;transform-origin:50% 87%;will-change:transform;contain:paint}
+  #tree{position:absolute;inset:0;width:100%;height:100%;visibility:hidden;overflow:visible}
+  #treeImg{
+    position:absolute;inset:0;width:100%;height:100%;display:block;
+    object-fit:contain;object-position:center bottom;pointer-events:none;
+  }
+  #bugLayer{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  #treeImg.sick,#bugLayer.sick{filter:grayscale(.35) sepia(.14)}
+  .plateFoot{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:6px;border-top:1px solid var(--line-soft)}
+  .stageName{font-family:var(--display);font-size:19px;letter-spacing:.12em;color:var(--ink)}
+  .mood{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;color:var(--ink-3);transition:.4s}
+  .mood.warn{color:var(--gold)}
+  .mood.bad{color:var(--terra)}
+
+  .bugBody{animation:crawl 3.6s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
+  @keyframes crawl{
+    0%{transform:translate(0,0) rotate(-4deg)}
+    50%{transform:translate(2px,-4px) rotate(7deg)}
+    100%{transform:translate(-2px,2px) rotate(-6deg)}
+  }
+
+  /* ---------------- 记录 ---------------- */
+  .journal ul{position:relative;z-index:1;list-style:none;overflow:auto;min-height:0;flex:1;padding-right:4px;scrollbar-width:thin}
+  .journal ul::-webkit-scrollbar{width:3px}
+  .journal ul::-webkit-scrollbar-thumb{background:var(--line)}
+  .journal li{display:flex;gap:9px;padding:7px 0;font-size:10.5px;line-height:1.75;color:var(--ink-2)}
+  .journal li+li{border-top:1px dotted rgba(160,138,106,.35)}
+  .journal time{font-family:var(--mono);font-size:9px;color:var(--ink-3);flex:none;padding-top:2px;letter-spacing:.02em}
+  .journal li span{flex:1}
+  .journal li.lg-level span{color:var(--terra)}
+  .journal li.lg-pair span{color:#a97a6f}
+  .journal li.lg-pest span{color:var(--terra)}
+  .empty{color:var(--ink-3) !important;font-style:italic;font-size:10.5px;line-height:2.1}
+  .sprig{position:absolute;right:-16px;bottom:-20px;width:82px;opacity:.32;pointer-events:none;transform:rotate(12deg);z-index:0}
+
+  /* ---------------- 园艺工具台 ---------------- */
+  .toolbar{display:flex;flex-direction:column;align-items:center;gap:9px;padding-top:2px}
+  .note{
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.34em;color:var(--ink-3);
+    display:flex;align-items:center;gap:10px;width:min(520px,90%);
+  }
+  .note::before,.note::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .stamps{display:flex;gap:12px}
+  .stamp{
+    --accent:var(--water);width:144px;min-height:112px;padding:8px 12px 9px;
+    border:1px solid var(--line);border-radius:3px 3px 12px 3px;
+    background:linear-gradient(145deg,rgba(255,253,244,.7),rgba(242,231,209,.45));
+    box-shadow:0 5px 9px -7px #57462f,inset 0 0 0 3px rgba(242,231,209,.8);
+    display:grid;grid-template-columns:54px 1fr;align-items:center;gap:1px 6px;
+    color:var(--ink);transition:transform .22s,background .22s,border-color .22s,box-shadow .22s;
+    position:relative;text-align:left;isolation:isolate;
+  }
+  .stamp[data-act="fert"]{--accent:var(--moss)}
+  .stamp[data-act="bug"]{--accent:var(--terra)}
+  .stamp svg{width:68px;height:57px;margin-left:-7px;grid-row:1/3;overflow:visible;transition:transform .3s;filter:drop-shadow(0 3px 2px rgba(80,60,30,.12))}
+  .stampCn{font-family:var(--display);font-size:15px;letter-spacing:.12em;align-self:end;padding-bottom:3px}
+  .stampCount{font-family:var(--mono);font-size:8px;letter-spacing:.03em;color:var(--ink-3);align-self:start;white-space:nowrap}
+  .stampStatus{grid-column:1/-1;border-top:1px dotted var(--line);padding-top:6px;margin-top:2px;font-size:9px;letter-spacing:.06em;color:var(--accent);white-space:nowrap;text-align:center}
+  .stamp:hover:not(:disabled){transform:translateY(-4px);border-color:var(--accent);box-shadow:0 9px 14px -10px #57462f,inset 0 0 0 3px var(--paper-hi)}
+  .stamp:hover:not(:disabled) svg{transform:rotate(-7deg) translateY(-2px)}
+  .stamp[aria-disabled="true"]{background:rgba(242,231,209,.35)}
+  .stamp[aria-disabled="true"] .stampStatus{color:var(--ink-3)}
+  .stamp[aria-disabled="true"] svg{filter:saturate(.55);opacity:.7}
+  .stamp:disabled{cursor:wait}
+  .stamp.working{border-color:var(--accent);background:var(--paper-hi);transform:translateY(-3px)}
+  .stamp.working .stampStatus{color:var(--accent)}
+  .stamp::after{
+    content:"";position:absolute;left:10px;right:10px;bottom:0;height:2px;
+    background:var(--accent);transform:scaleX(0);transform-origin:left;pointer-events:none;
+  }
+  .stamp.working::after{animation:careProgress var(--duration,1.9s) linear both}
+  @keyframes careProgress{to{transform:scaleX(1)}}
+  .stamp:active:not(:disabled){transform:translateY(-1px) scale(.98)}
+  button:focus-visible,[role="button"]:focus-visible{outline:2px solid var(--moss);outline-offset:4px}
+  .person:disabled{cursor:wait;opacity:.65}
+  .toolHint{font-size:10px;line-height:1.6;color:var(--ink-2);letter-spacing:.06em;min-height:16px;text-align:center}
+  #bugLayer [data-bug]{cursor:crosshair;pointer-events:all;outline:none}
+  .bugHalo{fill:rgba(242,231,209,.04);stroke:transparent;stroke-width:1;transition:.2s}
+  .bugHit{fill:transparent;pointer-events:all}
+  #bugLayer [data-bug]:hover .bugHalo,#bugLayer [data-bug]:focus-visible .bugHalo{fill:rgba(242,231,209,.65);stroke:var(--terra);stroke-dasharray:2 3}
+
+  /* ---------------- 动手的道具 ---------------- */
+  .tools{position:fixed;inset:0;z-index:22;pointer-events:none}
+  .tool{
+    position:absolute;opacity:0;will-change:transform,opacity;
+    filter:drop-shadow(0 8px 10px rgba(70,48,24,.16));
+  }
+  .tool svg{width:100%;height:100%;overflow:visible}
+  .tool.play[data-tool="water"]{animation:toolCan var(--duration) ease-in-out both}
+  .tool.play[data-tool="fert"]{animation:toolScoop var(--duration) ease-in-out both}
+  .tool.play[data-tool="bug"]{animation:toolNet var(--duration) ease-in-out both}
+
+  @keyframes toolCan{
+    0%{opacity:0;transform:translate(40px,-30px) rotate(16deg)}
+    14%{opacity:1;transform:translate(0,-6px) rotate(0deg)}
+    26%,70%{transform:translate(0,0) rotate(-9deg)}
+    45%{transform:translate(0,2px) rotate(-12deg)}
+    84%{transform:translate(0,0) rotate(-3deg)}
+    92%{opacity:1}
+    100%{opacity:0;transform:translate(34px,-26px) rotate(13deg)}
+  }
+  @keyframes toolScoop{
+    0%{opacity:0;transform:translate(-26px,26px) rotate(-8deg)}
+    16%{opacity:1;transform:translate(0,0) rotate(0deg)}
+    30%{transform:translate(0,-2px) rotate(7deg)}
+    46%{transform:translate(0,0) rotate(11deg)}
+    62%{transform:translate(0,-2px) rotate(7deg)}
+    78%{transform:translate(0,0) rotate(12deg)}
+    90%{opacity:1;transform:translate(0,0) rotate(2deg)}
+    100%{opacity:0;transform:translate(-22px,22px) rotate(-6deg)}
+  }
+  @keyframes toolNet{
+    0%{opacity:0;transform:translate(58px,-36px) rotate(18deg)}
+    20%{opacity:1;transform:translate(8px,-14px) rotate(6deg)}
+    38%,46%{transform:translate(0,0) rotate(0deg)}
+    54%{transform:translate(0,-3px) rotate(-3deg)}
+    72%{transform:translate(12px,-14px) rotate(9deg)}
+    88%{opacity:1}
+    100%{opacity:0;transform:translate(46px,-38px) rotate(18deg)}
+  }
+  .careTarget{position:fixed;z-index:19;pointer-events:none;width:76px;height:22px;border:1px dashed var(--moss);border-radius:50%;opacity:0;transform:translate(-50%,-50%);transition:opacity .2s;background:rgba(143,168,122,.07)}
+  .careTarget.on{opacity:.7}
+  .careTarget[data-kind="bug"]{width:34px;height:34px;border-color:var(--terra)}
+  .careResult{position:fixed;z-index:24;pointer-events:none;opacity:0;padding:5px 10px;border:1px solid var(--line);border-radius:2px;background:var(--paper-hi);font-size:11px;letter-spacing:.08em;white-space:nowrap;box-shadow:0 4px 12px rgba(60,40,20,.1)}
+  .careResult.on{animation:careResult 1.5s ease-out both}
+  @keyframes careResult{0%{opacity:0;transform:translate(-50%,0)}20%,65%{opacity:1}100%{opacity:0;transform:translate(-50%,-35px)}}
+
+  /* ---------------- 提示 ---------------- */
+  .toast{
+    position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 150px);z-index:40;
+    transform:translate(-50%,10px) rotate(-.6deg);opacity:0;pointer-events:none;
+    padding:9px 18px;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;
+    background:var(--paper-hi);border:1px solid var(--line);color:var(--ink-2);
+    box-shadow:0 12px 22px -14px rgba(60,40,20,.9);white-space:nowrap;
+    transition:.35s cubic-bezier(.2,.8,.2,1);
+  }
+  .toast.on{opacity:1;transform:translate(-50%,0) rotate(-.6deg)}
+
+  /* ---------------- 升级图章 ---------------- */
+  .veil{
+    position:fixed;inset:0;z-index:35;display:grid;place-items:center;
+    background:rgba(241,230,210,.93);
+    opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .45s,visibility 0s linear .45s;
+  }
+  .veil.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .45s,visibility 0s}
+  .veilInner{text-align:center;padding:22px}
+  .bigStamp{
+    width:min(296px,72vw);aspect-ratio:1;border-radius:50%;
+    border:3px solid var(--terra);color:var(--terra);
+    display:grid;place-items:center;mix-blend-mode:multiply;opacity:.9;
+  }
+  .veil.on .bigStamp{animation:thump .72s cubic-bezier(.2,1.3,.4,1) both}
+  @keyframes thump{
+    0%{transform:scale(1.7) rotate(-20deg);opacity:0}
+    62%{transform:scale(.95) rotate(-6deg);opacity:1}
+    100%{transform:scale(1) rotate(-8deg)}
+  }
+  .bigStampIn{
+    width:86%;height:86%;border:1px dashed var(--terra);border-radius:50%;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+  }
+  .bsNo{font-family:var(--mono);font-size:8.5px;letter-spacing:.32em}
+  .vtitle{font-family:var(--display);font-weight:400;font-size:clamp(28px,4.4vw,40px);letter-spacing:.12em;line-height:1.2}
+  .bsEn{font-family:var(--mono);font-size:7.5px;letter-spacing:.28em;opacity:.75}
+  .vline{max-width:24em;margin:22px auto 20px;font-size:12px;line-height:2.1;color:var(--ink-2);letter-spacing:.08em}
+  .vbtn{
+    padding:9px 26px;font-family:var(--mono);font-size:10px;letter-spacing:.22em;
+    border:1px solid var(--ink-2);color:var(--ink-2);transition:.25s;background:rgba(255,255,255,.3);
+  }
+  .vbtn:hover{background:var(--ink);color:var(--paper-hi);border-color:var(--ink)}
+
+  /* ---------------- 设置 ---------------- */
+  .modal{
+    position:fixed;inset:0;z-index:40;display:grid;place-items:center;
+    background:rgba(34,27,20,.45);opacity:0;visibility:hidden;pointer-events:none;
+    transition:opacity .3s,visibility 0s linear .3s;
+  }
+  .modal.on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
+  .sheetCard{
+    position:relative;width:min(340px,88vw);padding:24px 22px 18px;
+    background:var(--paper-hi);border:1px solid var(--line);
+    box-shadow:0 30px 60px -24px rgba(0,0,0,.7);transform:rotate(-.8deg);
+  }
+  .sheetCard h3{font-family:var(--display);font-weight:400;font-size:20px;letter-spacing:.1em}
+  .sheetCard .hint{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:var(--ink-3);margin:6px 0 20px}
+  .field{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .field label{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--ink-3);width:38px;flex:none}
+  .field input{
+    flex:1;padding:6px 2px;border:none;border-bottom:1px solid var(--line);
+    background:transparent;font-family:var(--serif);font-size:13px;letter-spacing:.08em;
+    color:var(--ink);outline:none;user-select:text;
+  }
+  .field input:focus{border-bottom-color:var(--ink-2)}
+  .saveBtn{
+    width:100%;padding:10px;margin-top:6px;font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    background:var(--ink);color:var(--paper-hi);transition:.2s;
+  }
+  .saveBtn:hover{opacity:.86}
+  .resetBtn{
+    width:100%;padding:9px;margin-top:8px;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+    color:var(--ink-3);transition:.2s;
+  }
+  .resetBtn:hover{color:var(--terra)}
+  .primaryBtn{
+    width:100%;min-height:44px;padding:11px 12px;margin-top:4px;
+    font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;
+    background:var(--ink);color:var(--paper-hi);transition:.2s;
+  }
+  .primaryBtn:hover{opacity:.86}
+  .primaryBtn:disabled{opacity:.55;cursor:wait}
+  .ghostBtn{background:rgba(255,255,255,.35);color:var(--ink);border:1px solid var(--line)}
+  .ghostBtn:hover{background:rgba(255,255,255,.65);opacity:1}
+  .roomCard{width:min(388px,90vw);padding:26px 22px 20px}
+  .roomCard .kicker{margin-bottom:8px}
+  .roomCard h3{margin-bottom:2px}
+  .roomOr{
+    display:flex;align-items:center;gap:10px;margin:16px 0 10px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;color:var(--ink-3);
+  }
+  .roomOr::before,.roomOr::after{content:"";flex:1;height:1px;background:var(--line-soft)}
+  .joinRow{display:flex;gap:8px}
+  .codeInput{
+    flex:1;min-width:0;padding:10px 12px;border:1px solid var(--line);
+    background:rgba(255,255,255,.45);font-family:var(--mono);font-size:15px;
+    letter-spacing:.22em;text-transform:uppercase;color:var(--ink);outline:none;user-select:text;
+  }
+  .codeInput:focus{border-color:var(--ink-2);background:rgba(255,255,255,.7)}
+  .joinBtn{
+    min-width:70px;min-height:44px;padding:0 14px;border:1px solid var(--ink-2);
+    font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--ink);
+    background:rgba(255,255,255,.3);transition:.2s;
+  }
+  .joinBtn:hover{background:var(--ink);color:var(--paper-hi);border-color:var(--ink)}
+  .roomMsg{min-height:15px;margin:10px 0 2px;font-size:10px;line-height:1.5;color:var(--terra);letter-spacing:.03em}
+  .localBtn{
+    display:block;width:100%;margin-top:6px;padding:10px;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--ink-3);
+  }
+  .localBtn:hover{color:var(--ink)}
+  .inviteCode{
+    margin:14px 0 6px;padding:13px 10px;border:1px dashed var(--ink-2);
+    background:rgba(255,255,255,.35);text-align:center;
+    font-family:var(--mono);font-size:clamp(23px,8vw,34px);letter-spacing:.24em;
+    color:var(--ink);user-select:text;cursor:pointer;
+  }
+  .inviteStatus{margin:0 0 14px;font-size:10px;color:var(--ink-2);letter-spacing:.05em;text-align:center}
+  .inviteStatus.online{color:var(--moss)}
+  .inviteLinkInput{
+    width:100%;margin:0 0 12px;padding:9px 10px;border:1px solid var(--line-soft);
+    background:rgba(255,255,255,.4);font-family:var(--mono);font-size:10px;
+    color:var(--ink-2);outline:none;user-select:text;
+  }
+  .onlineNote{margin:-4px 0 12px;font-family:var(--mono);font-size:9px;line-height:1.6;color:var(--ink-3)}
+  .leaveBtn{
+    width:100%;padding:9px;margin-top:8px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.12em;color:var(--terra);border-top:1px dotted var(--line-soft);
+  }
+  .roomOpenBtn{
+    width:100%;padding:9px;margin-top:8px;font-family:var(--mono);font-size:9px;
+    letter-spacing:.12em;color:var(--ink-2);border:1px solid var(--line-soft);
+  }
+  .online-mode .person:disabled{cursor:default;opacity:1}
+  .online-mode .person:not(.active){opacity:.68}
+  .online-mode .person:not(.active) .presenceDot{opacity:1}
+
+  /* ---------------- 适配 ---------------- */
+  @media (max-width:1080px){
+    .plateRow{grid-template-columns:184px minmax(0,1fr)}
+    .journal{display:none}
+    .plateFoot .journalBtn{display:inline-flex}
+    .plateFoot{align-items:center}
+    .journal.open{
+      display:flex;position:fixed;z-index:34;left:50%;
+      bottom:calc(env(safe-area-inset-bottom,0px) + 14px);top:auto;
+      width:min(360px,calc(100vw - 28px));max-height:min(62vh,420px);
+      transform:translateX(-50%);padding:14px 16px 12px;
+      box-shadow:0 22px 50px -16px rgba(40,28,16,.65);
+      animation:journalIn .24s ease-out both;
+    }
+    .journal.open:hover{transform:translateX(-50%)}
+    .journal.open .journalClose{display:inline-block}
+    @keyframes journalIn{from{opacity:0;transform:translate(-50%,14px)}to{opacity:1;transform:translate(-50%,0)}}
+  }
+  @media (max-width:820px){
+    .sheet{inset:0}
+    .app{
+      padding:max(10px, env(safe-area-inset-top,0px)) 12px calc(10px + env(safe-area-inset-bottom,0px));
+      gap:8px;
+    }
+    .plateRow{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto;gap:9px}
+    .plate{order:1;padding:9px 10px 6px}
+    .care{order:2;transform:none;padding:10px 12px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px 12px}
+    .care .cardHead,.care .rateNote,.care .contrib,.care .tape{display:none}
+    .care .meter{margin:0}
+    .care .mlabel span:first-child{font-size:9.5px;letter-spacing:.02em}
+    .care .mval{font-size:10.5px}
+    .care .grow{grid-column:1/-1;margin:0;padding-top:8px}
+    .card:hover{transform:none}
+    .care:hover{transform:none}
+    .masthead{gap:7px}
+    .mastLeft{width:100%}
+    .mastRight{flex-direction:row;align-items:center;justify-content:space-between;width:100%;gap:8px;flex-wrap:wrap}
+    .mastRight .owners{order:1}
+    .mastTools{order:2;gap:8px}
+    .owners{gap:6px}
+    .person{min-height:36px;padding:6px 9px;font-size:10px}
+    .intimacy{font-size:8.5px;letter-spacing:.08em}
+    .intimacy b{font-size:16px}
+    .roomChip{min-height:32px;padding:5px 7px;font-size:8.5px}
+    .setBtn{min-height:32px;padding:6px 4px;font-size:9px}
+    .kicker{font-size:8.5px}
+    .sub{font-size:9px}
+    .plateHead{gap:8px}
+    .plateHead .lat{display:none}
+    .stamps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%}
+    .stamp{width:auto;min-height:94px;padding:6px 6px 7px;grid-template-columns:46px 1fr;gap:1px 4px}
+    .stamp svg{width:56px;height:48px;margin-left:-4px}
+    .note{font-size:8px;letter-spacing:.2em}
+    .stageName{font-size:17px}
+    .mood{font-size:8.5px}
+    .toast{bottom:calc(env(safe-area-inset-bottom,0px) + 168px);font-size:10px;padding:8px 14px;max-width:90vw;white-space:normal;text-align:center}
+    .plateFoot{
+      display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto;
+      column-gap:8px;row-gap:1px;align-items:center;padding-top:5px;
+    }
+    .plateFoot .stageName{grid-column:1;grid-row:1}
+    .plateFoot .mood{grid-column:1;grid-row:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .plateFoot .journalBtn{grid-column:2;grid-row:1/3;align-self:center;min-height:38px;padding:0 10px}
+    .stamp:hover:not(:disabled){transform:none;border-color:var(--line);box-shadow:0 5px 9px -7px #57462f,inset 0 0 0 3px rgba(242,231,209,.8)}
+    .stamp:hover:not(:disabled) svg{transform:none}
+    .stamp:active:not(:disabled){transform:scale(.97)}
+    .toolbar{gap:6px}
+    .toolHint{min-height:14px;font-size:9.5px}
+    .modal{align-items:end;justify-items:stretch;padding:0}
+    .sheetCard{
+      width:100%;max-width:none;max-height:92dvh;overflow:auto;
+      padding:24px 18px calc(18px + env(safe-area-inset-bottom,0px));
+      transform:none;border-radius:16px 16px 0 0;
+      animation:sheetUp .28s cubic-bezier(.2,.8,.2,1) both;
+    }
+    @keyframes sheetUp{from{transform:translateY(18px);opacity:.4}to{transform:translateY(0);opacity:1}}
+    .field input,.codeInput{font-size:16px}
+    .primaryBtn,.joinBtn{min-height:48px}
+    .veil .bigStamp{width:min(250px,68vw)}
+    .journal.open{
+      bottom:calc(env(safe-area-inset-bottom,0px) + 10px);
+      width:calc(100vw - 20px);max-height:min(66dvh,440px);
+      border-radius:14px;
+    }
+    .card.journal:hover{transform:translateX(-50%)}
+  }
+  @media (max-width:460px){
+    h1{font-size:26px;margin-top:5px}
+    .titleRule{display:none}
+    .stamp{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;min-height:98px;padding:6px 4px;text-align:center}
+    .stamp svg{width:54px;height:44px;margin:0}
+    .stampCn{font-size:13px;padding-bottom:0}
+    .stampCount{font-size:7.5px}
+    .stampStatus{font-size:8px;width:100%;padding-top:3px;margin-top:3px;letter-spacing:0}
+    .toolHint{font-size:9px;letter-spacing:0}
+    .plateFoot{column-gap:5px}.mood{font-size:8px;letter-spacing:0}
+    .journalBtn{font-size:8.5px;padding:0 8px}
+    .mastTools{gap:6px}
+    .intimacy{display:none}
+  }
+  @media (max-height:720px){
+    .app{gap:7px;padding-top:10px;padding-bottom:8px}
+    .toolbar{gap:5px}.toolbar .note{display:none}
+    h1{font-size:28px;margin-top:5px}.mastRight{gap:5px}.sub{margin-top:3px}
+    .stamp{min-height:87px}.stamp svg{height:40px}.stampStatus{padding-top:3px;margin-top:2px}
+    .care{padding-top:8px;padding-bottom:8px}
+  }
+  @media (max-height:520px){
+    body{overflow:auto}.app{height:auto;min-height:540px}.plateRow{min-height:230px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{scroll-behavior:auto !important;transition:none !important}
+    .bugBody,.meter.low .track i,.veil.on .bigStamp,.journal.open,.sheetCard{animation:none}
+    .tool.play[data-tool]{animation:toolStill var(--duration) linear both}
+    .careResult.on{animation:resultStill 1.5s linear both}
+    @keyframes toolStill{0%,100%{opacity:0}10%,90%{opacity:1}}
+    @keyframes resultStill{0%,100%{opacity:0;transform:translate(-50%,-15px)}10%,90%{opacity:1;transform:translate(-50%,-15px)}}
+  }
+</style>
+</head>
+<body>
+
+<div class="desk"></div>
+<div class="sheet"></div>
+<canvas id="fx"></canvas>
+<div class="grain"></div>
+
+<div class="app">
+  <header class="masthead">
+    <div class="mastLeft">
+      <div class="kicker">SPECIMEN No. 001 <span style="opacity:.5">/</span> <span id="dateTop">2026.12.12</span></div>
+      <h1>我们的树</h1>
+      <svg class="titleRule" viewBox="0 0 104 7" aria-hidden="true">
+        <path d="M1 4.2C16 2.6 34 5.2 52 3.6S88 4.4 103 2.8" stroke="#9d8a70" stroke-width="1.1" fill="none" stroke-linecap="round"/>
+      </svg>
+      <div class="sub">ARBOR AMORUM<em>·</em>第 <b id="days">1</b> 天，一起把它养大</div>
+    </div>
+
+    <div class="mastRight">
+      <div class="owners" id="people">
+        <button class="person active" data-actor="0">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg>
+          <span class="pname" data-name="0">我</span>
+          <span class="presenceDot" aria-hidden="true"></span>
+        </button>
+        <button class="person" data-actor="1">
+          <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3A4 4 0 0 1 12 8a4 4 0 0 1 7 2.7C19 15.6 12 20 12 20Z"/></svg>
+          <span class="pname" data-name="1">TA</span>
+          <span class="presenceDot" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="mastTools">
+        <div class="intimacy">亲密度 <b id="intimacy">0</b></div>
+        <button class="roomChip" id="roomChip" type="button" hidden aria-label="查看房间与在线状态">
+          <span class="roomDot" id="roomDot"></span><span id="roomCodeLabel">双人</span>
+        </button>
+        <button class="setBtn" id="setBtn" type="button">设置</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="plateRow">
+    <aside class="card care">
+      <span class="tape"></span>
+      <div class="cardHead"><span class="cn">照顾记录</span><span class="en">CARE</span></div>
+
+      <div class="meter" id="m-water">
+        <div class="mlabel"><span>土壤水分</span><span class="mval" id="v-water">78</span></div>
+        <div class="track"><i id="b-water"></i></div>
+      </div>
+      <div class="meter" id="m-fert">
+        <div class="mlabel"><span>土壤养分</span><span class="mval" id="v-fert">70</span></div>
+        <div class="track"><i class="n" id="b-fert"></i></div>
+      </div>
+      <div class="meter" id="m-bug">
+        <div class="mlabel"><span>枝头虫害</span><span class="mval" id="v-bug">0</span></div>
+        <div class="track"><i class="b" id="b-bug"></i></div>
+      </div>
+
+      <div class="grow">
+        <span class="glabel">成长</span>
+        <div class="track"><i id="b-grow"></i></div>
+        <span class="gv" id="v-grow">0%</span>
+      </div>
+
+      <div class="rateNote">
+        生长速度 <b id="v-rate">—</b><br>
+        已共同照顾 <b id="v-acts">0</b> 次
+      </div>
+
+      <div class="contrib">
+        <div class="cbar"><i id="c-a" style="width:50%"></i><u id="c-b" style="width:50%"></u></div>
+        <div class="cnames"><span id="c-na">我 50%</span><span id="c-nb">TA 50%</span></div>
+      </div>
+    </aside>
+
+    <section class="plate">
+      <div class="plateHead">
+        <span class="pn">PLATE <b id="plateNo">01</b></span>
+        <span class="rule"></span>
+        <span class="lat">Arbor amorum</span>
+      </div>
+
+      <div class="scene">
+        <div class="treeStage">
+          <div class="treeSway" id="treeSway">
+            <svg id="tree" viewBox="0 0 600 660" preserveAspectRatio="xMidYMax meet" aria-label="你们共同照顾的树"></svg>
+            <img id="treeImg" alt="">
+            <svg id="bugLayer" viewBox="0 0 600 660" preserveAspectRatio="xMidYMax meet" aria-label="枝头的小虫"></svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="plateFoot">
+        <span class="stageName" id="stageChip">一颗种子</span>
+        <span class="mood" id="moodText">它正安静地待在土里</span>
+        <button class="journalBtn" id="journalBtn" type="button" aria-controls="journal" aria-expanded="false">陪伴记录</button>
+      </div>
+    </section>
+
+    <aside class="card journal" id="journal">
+      <span class="tape"></span>
+      <div class="cardHead">
+        <span class="cn">陪伴记录</span>
+        <span class="en">NOTES</span>
+        <button class="journalClose" id="journalClose" type="button" aria-label="关闭陪伴记录">关闭</button>
+      </div>
+      <ul id="logList"></ul>
+      <svg class="sprig" viewBox="0 0 92 118" aria-hidden="true">
+        <g fill="none" stroke="#7d8f6a" stroke-width="1.1" stroke-linecap="round">
+          <path d="M40 116C43 92 44 66 38 44"/>
+          <path d="M41 92c-13-2-19-10-21-21 11 1 20 9 21 21Z" fill="#a9bb90" opacity=".6"/>
+          <path d="M42 74c12-1 18-9 20-19-11 1-19 8-20 19Z" fill="#a9bb90" opacity=".6"/>
+          <path d="M39 56c-10-2-15-8-16-17 9 1 16 7 16 17Z" fill="#a9bb90" opacity=".55"/>
+          <path d="M38 44c-1-8 3-13 10-16 0 8-4 14-10 16Z" fill="#c9a099" opacity=".55"/>
+          <circle cx="39" cy="34" r="3" fill="#c9a099" opacity=".5"/>
+          <path d="M34 30l-5-6M44 30l5-6M34 38l-6 5M44 38l6 5"/>
+        </g>
+      </svg>
+    </aside>
+  </div>
+
+  <footer class="toolbar">
+    <p class="note">两个人的手，一棵树的年轮</p>
+    <div class="stamps">
+      <button class="stamp" data-act="water" aria-label="浇水" aria-describedby="status-water">
+        <svg viewBox="0 0 180 150" aria-hidden="true"><use href="#art-water"/></svg>
+        <span class="stampCn">浇水</span>
+        <span class="stampCount" id="cnt-water">照料 0 次</span>
+        <span class="stampStatus" id="status-water">水分 +32</span>
+      </button>
+      <button class="stamp" data-act="fert" aria-label="施肥" aria-describedby="status-fert">
+        <svg viewBox="0 0 180 150" aria-hidden="true"><use href="#art-fert"/></svg>
+        <span class="stampCn">施肥</span>
+        <span class="stampCount" id="cnt-fert">照料 0 次</span>
+        <span class="stampStatus" id="status-fert">养分 +28</span>
+      </button>
+      <button class="stamp" data-act="bug" aria-label="捉虫" aria-describedby="status-bug">
+        <svg viewBox="0 0 180 150" aria-hidden="true"><use href="#art-bug"/></svg>
+        <span class="stampCn">捉虫</span>
+        <span class="stampCount" id="cnt-bug">照料 0 次</span>
+        <span class="stampStatus" id="status-bug">枝头很干净</span>
+      </button>
+    </div>
+    <p class="toolHint" id="toolHint" role="status" aria-live="polite">选一件工具，慢慢照顾它</p>
+  </footer>
+</div>
+
+<div class="tools" id="tools">
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute;overflow:hidden">
+    <defs>
+      <linearGradient id="artEnamel" x1="0" y1="0" x2="1" y2=".2">
+        <stop offset="0" stop-color="#b7c4a6"/><stop offset=".28" stop-color="#a6b696"/>
+        <stop offset=".7" stop-color="#82977b"/><stop offset="1" stop-color="#687e64"/>
+      </linearGradient>
+      <linearGradient id="artBrass" x1="0" y1="0" x2=".8" y2="1">
+        <stop offset="0" stop-color="#ead7a6"/><stop offset=".35" stop-color="#d2b57b"/>
+        <stop offset=".72" stop-color="#b78e54"/><stop offset="1" stop-color="#916b42"/>
+      </linearGradient>
+      <linearGradient id="artWood" x1="0" y1="0" x2="1" y2=".5">
+        <stop offset="0" stop-color="#d1a779"/><stop offset=".45" stop-color="#b17c50"/>
+        <stop offset="1" stop-color="#855a3c"/>
+      </linearGradient>
+      <linearGradient id="artScoop" x1="0" y1="0" x2=".6" y2="1">
+        <stop offset="0" stop-color="#e1c38a"/><stop offset=".5" stop-color="#c29a5f"/>
+        <stop offset="1" stop-color="#9d7549"/>
+      </linearGradient>
+      <linearGradient id="artMesh" x1="0" y1="0" x2=".2" y2="1">
+        <stop offset="0" stop-color="#f6f0d9" stop-opacity=".13"/>
+        <stop offset=".75" stop-color="#e7e0be" stop-opacity=".65"/>
+        <stop offset="1" stop-color="#c8c6a2" stop-opacity=".7"/>
+      </linearGradient>
+      <clipPath id="artNetClip"><path d="M76 48C78 72 87 96 113 106 136 98 146 70 143 48Z"/></clipPath>
+      <symbol id="art-water" viewBox="0 0 180 150">
+        <g fill="none" stroke="#514638" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M128 62c17-13 36-1 35 18-1 15-12 25-28 21" stroke="#665e43" stroke-width="7.5"/>
+          <path d="M128 62c17-13 36-1 35 18-1 15-12 25-28 21" stroke="#beae7a" stroke-width="4.3"/>
+          <path d="M134 62c13-5 25 4 25 17" stroke="#e4d6ad" stroke-width="1.3"/>
+          <path d="M84 64c-3-28 4-39 20-39 16 0 22 12 23 33" stroke="#56674f" stroke-width="6"/>
+          <path d="M84 63c-3-27 4-36 20-36 13 0 19 10 20 31" stroke="#afbd9d" stroke-width="2.6"/>
+          <path d="M83 46c1-11 9-17 19-17" stroke="#e0e5c9" stroke-width="1"/>
+          <path d="M83 83 48 80 27 95 31 103 53 94 83 101Z" fill="url(#artEnamel)"/>
+          <path d="M80 87 49 84 33 96" stroke="#d7dfc1" stroke-width="2" opacity=".8"/>
+          <path d="M78 98 53 94 38 100" stroke="#5f735a" stroke-width="1"/>
+          <path d="M76 61Q104 54 135 61L132 111Q106 122 79 112Z" fill="url(#artEnamel)"/>
+          <path d="M82 68 84 106" stroke="#e6e8cd" stroke-width="3" opacity=".65"/>
+          <path d="M88 71 89 104" stroke="#d7e0c0" stroke-width="1" opacity=".55"/>
+          <path d="M127 68 126 108" stroke="#4e684d" stroke-width="2.5" opacity=".3"/>
+          <path d="M80 110q26 10 52-1l-.6 6q-26 9-51-.8Z" fill="#7d8d6c" stroke-width="1.3"/>
+          <path d="M83 114q23 7 45 0" stroke="#c8cdaa" stroke-width=".9"/>
+          <ellipse cx="105.5" cy="61" rx="29.7" ry="7.2" fill="#c9d2b3"/>
+          <ellipse cx="105.5" cy="61" rx="22" ry="3.5" fill="#5e7157" stroke-width="1"/>
+          <path d="M87 62c11-3 25-3 37-1" stroke="#98aa86" stroke-width="1"/>
+          <path d="M78 61q4 6 10 7M128 62l5-1" stroke="#e9ebd3" stroke-width="1.4"/>
+          <ellipse cx="106" cy="88" rx="14" ry="16" fill="#d7d6ac" fill-opacity=".6" stroke="#5c7154" stroke-width=".8"/>
+          <ellipse cx="106" cy="88" rx="11.8" ry="13.7" stroke="#5c7154" stroke-width=".45"/>
+          <path d="M106 98V81m0 10c-7-1-8-5-8-7 5 0 8 3 8 7Zm0-5c6-2 8-5 7-8-5 1-7 4-7 8Z" stroke="#536b4e" stroke-width="1"/>
+          <path d="M100 100h12M98 77l2-1m12 0 2 1" stroke="#536b4e" stroke-width=".65"/>
+          <path d="M29 92 38 98 34 105 20 101Z" fill="url(#artBrass)" stroke-width="1.3"/>
+          <ellipse cx="26" cy="103" rx="12.5" ry="5.1" transform="rotate(12 26 103)" fill="url(#artBrass)" stroke-width="1.4"/>
+          <path d="M15 100q11-2 23 4" stroke="#f5e4bb" stroke-width="1.3"/>
+          <g fill="#6b583c" stroke="none">
+            <circle cx="19" cy="103" r=".9"/><circle cx="23" cy="102" r=".9"/><circle cx="27" cy="103" r=".9"/>
+            <circle cx="31" cy="104" r=".9"/><circle cx="35" cy="105" r=".8"/><circle cx="23" cy="105" r=".75"/><circle cx="28" cy="106" r=".75"/>
+          </g>
+          <path d="M81 75h3m40 24 3-1m-37 7 3 1" stroke="#e3ddba" stroke-width="1" opacity=".7"/>
+          <circle cx="134" cy="77" r="1.3" fill="#d4bf89" stroke-width=".6"/>
+        </g>
+      </symbol>
+      <symbol id="art-fert" viewBox="0 0 180 150">
+        <g fill="none" stroke="#614a33" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M32 28q5-6 11-1l34 37-11 10-36-34q-6-6 2-12Z" fill="url(#artWood)"/>
+          <path d="M34 31q3-3 6 1l27 30" stroke="#e5c390" stroke-width="2"/>
+          <path d="M36 41 61 66M40 37l22 25M34 37l8 8" stroke="#795437" stroke-width=".7" opacity=".65"/>
+          <ellipse cx="36" cy="33" rx="2.2" ry="2.9" transform="rotate(-42 36 33)" fill="#704d34" stroke="#e0b587" stroke-width=".8"/>
+          <path d="M35 30c-10-13-22-11-21-4 1 4 8 7 16 10" stroke="#938462" stroke-width="1.2"/>
+          <path d="M65 66 72 60 84 73 76 81Z" fill="url(#artBrass)" stroke-width="1.2"/>
+          <path d="M69 66 79 77M72 64 82 74" stroke="#eed4a0" stroke-width=".7"/>
+          <path d="M77 76q16-16 34-8l30 15q5 3 1 10l-22 23q-5 4-12 1L80 102q-13-9-3-26Z" fill="url(#artScoop)"/>
+          <path d="M78 77q15-11 29-6l30 14-23 23-29-13q-12-6-7-18Z" fill="#9a7447" stroke-width="1.1"/>
+          <path d="M82 80q10-12 24-9l27 12-20 22-26-12q-8-4-5-13Z" fill="#6c4d31" stroke="none"/>
+          <path d="M79 97q4 11 32 19l25-26-22 18Z" fill="#d8b474" stroke-width="1"/>
+          <path d="M87 102 109 112 132 90" stroke="#f2d39b" stroke-width="1.2"/>
+          <path d="M82 98 94 106M85 94l16 8M111 112l4 2M121 99l3 1" stroke="#8d683f" stroke-width=".65" opacity=".65"/>
+          <g stroke="#5d422b" stroke-width=".65">
+            <path d="m87 81 5-4 5 3-2 5-6 1Z" fill="#a47a49"/>
+            <path d="m99 75 7-1 4 5-4 5-7-2Z" fill="#b58a52"/>
+            <path d="m109 84 6-4 7 4-3 5-8 1Z" fill="#8e643c"/>
+            <path d="m94 90 5-6 8 4-3 7-7 1Z" fill="#b19160"/>
+            <path d="m108 98 2-6 6-1 2 4-5 6Z" fill="#9d7449"/>
+            <path d="m123 86 4-1 3 3-3 4-5-2Z" fill="#c2a16e"/>
+            <circle cx="86" cy="91" r="2" fill="#b49563"/><circle cx="102" cy="82" r="1.8" fill="#d0ad70"/>
+            <circle cx="115" cy="85" r="1.6" fill="#d7b77d"/><circle cx="103" cy="98" r="1.7" fill="#725035"/>
+            <circle cx="119" cy="96" r="1.3" fill="#6a4d33"/>
+          </g>
+          <path d="M83 86 88 83M99 78l3-1m10 7 3-1m-16 6 3 1" stroke="#ddbb81" stroke-width=".7" opacity=".8"/>
+          <path d="M94 74q4-7 10-6-1 6-7 7m2-5-4 5" stroke="#68714c" stroke-width="1.4"/>
+          <path d="M78 82q-1 8 4 12" stroke="#efd09a" stroke-width="1.1"/>
+          <circle cx="76" cy="72" r="1.3" fill="#654b33" stroke="#e5c18b" stroke-width=".7"/>
+        </g>
+      </symbol>
+      <symbol id="art-bug" viewBox="0 0 180 150">
+        <g fill="none" stroke="#65513b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M35 132q13-13 23-31l27-42" stroke="#644934" stroke-width="8"/>
+          <path d="M35 132q13-13 23-31l27-42" stroke="url(#artWood)" stroke-width="5.3"/>
+          <path d="M35 129q11-11 21-29l23-36" stroke="#dfbd8a" stroke-width="1.2"/>
+          <path d="m37 125 3 2m0-7 3 2m0-7 3 2m1-7 3 2m0-7 3 2" stroke="#745238" stroke-width=".75"/>
+          <path d="M34 135c-8 8-14 6-13 1 1-3 5-5 10-6" stroke="#968465" stroke-width="1.1"/>
+          <path d="m78 64 6-11 7 4-6 11Z" fill="url(#artBrass)" stroke-width="1.3"/>
+          <path d="m81 62 5-7m-2 9 5-7" stroke="#e4c58d" stroke-width=".7"/>
+          <path d="M76 48C78 72 87 96 113 106 136 98 146 70 143 48Z" fill="url(#artMesh)" stroke="#9a9d79" stroke-width="1.1"/>
+          <g clip-path="url(#artNetClip)" stroke="#929979" stroke-width=".65" opacity=".72">
+            <path d="M69 46 117 112M78 43l48 66M87 40l48 66M96 37l48 66M105 34l48 66M114 31l48 66M123 28l48 66M60 49l48 66"/>
+            <path d="m151 43-48 69m39-73-48 69m39-73-48 69m39-73-48 69m39-73-48 69m39-73-48 69m39-73-48 69m111-13-48 69"/>
+            <path d="M77 61q34 15 67-1M82 75q29 13 58-3M91 89q22 10 41-5" stroke="#e4e0c2" stroke-width="1.2"/>
+          </g>
+          <path d="M80 51q4 32 33 50 23-10 26-48" stroke="#f6efd5" stroke-width="1.3" opacity=".75"/>
+          <path d="M105 101q8 8 17-2" stroke="#909471" stroke-width=".8"/>
+          <ellipse cx="109" cy="48" rx="34" ry="19" fill="#eae8cc" fill-opacity=".13" stroke="#6f573b" stroke-width="4.6" transform="rotate(-10 109 48)"/>
+          <ellipse cx="109" cy="48" rx="34" ry="19" stroke="url(#artBrass)" stroke-width="2.7" transform="rotate(-10 109 48)"/>
+          <ellipse cx="109" cy="48" rx="30.7" ry="16" stroke="#a39163" stroke-width=".8" transform="rotate(-10 109 48)"/>
+          <path d="M82 39c13-11 34-15 49-7" stroke="#f1d6a0" stroke-width="1.2"/>
+          <path d="m78 51 2 3m6 7 2 2m8 1 1 2m11-1 1 2m11-4 1 2m10-6 1 2m7-9 2 1" stroke="#79684a" stroke-width="1"/>
+          <path d="m83 60 3-2" stroke="#f0d5a0" stroke-width="1.1"/>
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+  <div class="tool" id="tool-water" data-tool="water">
+    <svg viewBox="0 0 180 150" data-outlet-x="26" data-outlet-y="107" data-pivot-x="120" data-pivot-y="58" aria-hidden="true">
+      <use href="#art-water"/>
+    </svg>
+  </div>
+  <div class="tool" id="tool-fert" data-tool="fert">
+    <svg viewBox="0 0 180 150" data-outlet-x="119" data-outlet-y="108" data-pivot-x="44" data-pivot-y="39" aria-hidden="true">
+      <use href="#art-fert"/>
+    </svg>
+  </div>
+  <div class="tool" id="tool-bug" data-tool="bug">
+    <svg viewBox="0 0 180 150" data-outlet-x="109" data-outlet-y="48" data-pivot-x="41" data-pivot-y="123" aria-hidden="true">
+      <use href="#art-bug"/>
+    </svg>
+  </div>
+</div>
+
+<div class="careTarget" id="careTarget" aria-hidden="true"></div>
+<div class="careResult" id="careResult" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<div class="veil" id="veil" role="dialog" aria-modal="true" aria-labelledby="vTitle" aria-hidden="true" inert>
+  <div class="veilInner">
+    <div class="bigStamp">
+      <div class="bigStampIn">
+        <span class="bsNo" id="vNo">PLATE 02</span>
+        <strong class="vtitle" id="vTitle">破土萌芽</strong>
+        <span class="bsEn">ARBOR AMORUM</span>
+      </div>
+    </div>
+    <p class="vline" id="vLine"></p>
+    <button class="vbtn" id="vClose" type="button">继续陪着它</button>
+  </div>
+</div>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="nameTitle" aria-hidden="true" inert>
+  <div class="sheetCard">
+    <h3 id="nameTitle">你们的名字</h3>
+    <p class="hint">写上去，树会记住是谁来过</p>
+    <p class="onlineNote" id="onlineNote" hidden>双人房间里，每个人只能改自己的名字。</p>
+    <div class="field"><label for="nameA">我</label><input id="nameA" maxlength="8" placeholder="我" autocomplete="off"></div>
+    <div class="field"><label for="nameB">TA</label><input id="nameB" maxlength="8" placeholder="TA" autocomplete="off"></div>
+    <button class="saveBtn" id="saveNames" type="button">就写这个名字</button>
+    <button class="roomOpenBtn" id="openRoomBtn" type="button" hidden>打开双人房间</button>
+    <button class="resetBtn" id="resetBtn" type="button">重新种一棵树</button>
+    <button class="leaveBtn" id="leaveRoom" type="button" hidden>离开双人房间，回到本机</button>
+  </div>
+</div>
+
+<div class="modal" id="roomModal" role="dialog" aria-modal="true" aria-labelledby="roomTitle" aria-hidden="true" inert>
+  <div class="sheetCard roomCard">
+    <span class="tape"></span>
+    <div class="kicker">TWO PEOPLE <span style="opacity:.5">/</span> ONE TREE</div>
+    <h3 id="roomTitle">一起养这棵树</h3>
+    <p class="hint">两个人各自用手机打开，照顾同一棵树，进度实时同步。</p>
+    <button class="primaryBtn" id="createRoom" type="button">创建我们的树</button>
+    <div class="roomOr"><span>或输入 TA 的 6 位房间码</span></div>
+    <div class="joinRow">
+      <input class="codeInput" id="joinCode" maxlength="6" placeholder="K7M2QX" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="6 位房间码">
+      <button class="joinBtn" id="joinRoom" type="button">加入</button>
+    </div>
+    <p class="roomMsg" id="roomMsg" role="status" aria-live="polite"></p>
+    <button class="localBtn" id="localMode" type="button">先在本机体验</button>
+  </div>
+</div>
+
+<div class="modal" id="inviteModal" role="dialog" aria-modal="true" aria-labelledby="inviteTitle" aria-hidden="true" inert>
+  <div class="sheetCard roomCard">
+    <span class="tape"></span>
+    <h3 id="inviteTitle">叫 TA 一起来</h3>
+    <p class="hint">把房间码或链接发给对方，打开就能加入这棵树。</p>
+    <div class="inviteCode" id="inviteCode" role="button" tabindex="0" aria-label="房间码，点击复制">------</div>
+    <p class="inviteStatus" id="inviteStatus">等待 TA 加入…</p>
+    <input class="inviteLinkInput" id="inviteLink" readonly aria-label="邀请链接">
+    <button class="primaryBtn" id="shareLink" type="button">分享邀请链接</button>
+    <button class="saveBtn ghostBtn" id="copyCode" type="button">复制房间码</button>
+    <button class="resetBtn" id="inviteClose" type="button">关闭</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ================= 状态 ================= */
+  const KEY = 'lovers-tree-v1';
+  const SESSION_KEY = 'lovers-tree-session-v1';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.prototype.slice.call(r.querySelectorAll(s));
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const f1 = n => (Math.round(n * 10) / 10).toFixed(1);
+  const motionPreference = typeof window.matchMedia === 'function'
+    ? window.matchMedia('(prefers-reduced-motion: reduce)')
+    : { matches: false };
+  const hasOnlineSupport = typeof fetch === 'function' && typeof EventSource === 'function';
+  const pageProtocol = (typeof window.location !== 'undefined' && window.location && window.location.protocol) || 'file:';
+  const onlineCapable = hasOnlineSupport && (pageProtocol === 'http:' || pageProtocol === 'https:');
+  const online = {
+    active: false,
+    roomId: '',
+    token: '',
+    role: 0,
+    version: 0,
+    connected: false,
+    presence: { online: [false, false] },
+    es: null,
+    initialized: false,
+    pendingLevels: []
+  };
+  let actionSeq = 0;
+
+  function actionNonce() {
+    try {
+      if (typeof crypto !== 'undefined' && crypto && typeof crypto.getRandomValues === 'function') {
+        const values = new Uint32Array(2);
+        crypto.getRandomValues(values);
+        return values[0].toString(36) + values[1].toString(36);
+      }
+    } catch (e) {}
+    return Math.random().toString(36).slice(2, 10) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function queryParam(name) {
+    try {
+      if (typeof URLSearchParams !== 'function') return '';
+      if (typeof window.location === 'undefined' || !window.location) return '';
+      return new URLSearchParams(window.location.search || '').get(name) || '';
+    } catch (e) { return ''; }
+  }
+  const inviteRoomFromUrl = queryParam('room').trim().toUpperCase();
+
+  function readSession() {
+    if (!hasOnlineSupport) return null;
+    try {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return null;
+      const data = JSON.parse(raw);
+      if (data && typeof data.roomId === 'string' && typeof data.token === 'string' &&
+          (data.role === 0 || data.role === 1)) {
+        return { roomId: data.roomId, token: data.token, role: data.role };
+      }
+    } catch (e) {}
+    return null;
+  }
+  function writeSession(session) {
+    try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
+  }
+  function clearSession() {
+    try { localStorage.removeItem(SESSION_KEY); } catch (e) {}
+  }
+
+  const STAGES = [
+    { name: '一颗种子', need: 0,    line: '你把它埋进土里，也把一部分心事一起埋了进去。' },
+    { name: '破土萌芽', need: 70,   line: '它破土了。像我们当初，小心翼翼地开始。' },
+    { name: '纤细幼苗', need: 230,  line: '两片嫩叶一张一合，好像在偷偷呼吸。' },
+    { name: '抽枝小树', need: 520,  line: '枝条第一次伸向天空，像在伸手牵谁。' },
+    { name: '亭亭成树', need: 920,  line: '它足够高了，可以为我们挡一点太阳。' },
+    { name: '满树繁花', need: 1450, line: '风一吹，满树花开，都是没说出口的话。' },
+    { name: '结出果实', need: 2100, line: '第一颗果子熟了。它是我们的。' }
+  ];
+
+  function initial() {
+    const now = Date.now();
+    return {
+      names: ['我', 'TA'],
+      since: now,
+      points: 0,
+      water: 78,
+      nutrient: 70,
+      pests: 0,
+      pestSlots: [],
+      actor: 0,
+      acts: 0,
+      contributed: { water: [0, 0], fert: [0, 0], bug: [0, 0] },
+      log: [],
+      stageSeen: 0,
+      streakActor: -1,
+      streakAt: 0,
+      lastTick: now
+    };
+  }
+
+  function sanitizeState(raw) {
+    const base = initial();
+    if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+    const now = base.since;
+    const num = function (value, fallback, min, max) {
+      const n = Number(value);
+      if (!Number.isFinite(n)) return fallback;
+      return clamp(n, min, max);
+    };
+    const names = Array.isArray(raw.names) && raw.names.length === 2
+      ? raw.names.map(function (name, i) {
+          return typeof name === 'string' && name.trim() ? name.trim().slice(0, 8) : base.names[i];
+        })
+      : base.names.slice();
+    const sourceContributed = raw.contributed && typeof raw.contributed === 'object' ? raw.contributed : {};
+    const contributed = {};
+    ['water', 'fert', 'bug'].forEach(function (kind) {
+      const pair = Array.isArray(sourceContributed[kind]) ? sourceContributed[kind] : [0, 0];
+      contributed[kind] = [0, 1].map(function (i) {
+        return Math.floor(num(pair[i], 0, 0, Number.MAX_SAFE_INTEGER));
+      });
+    });
+    const log = (Array.isArray(raw.log) ? raw.log : []).filter(function (entry) {
+      return entry && typeof entry === 'object' &&
+        ['water', 'fert', 'bug', 'pest', 'pair', 'level'].includes(entry.k);
+    }).slice(0, 40).map(function (entry) {
+      const copy = { k: entry.k };
+      if (entry.i === 0 || entry.i === 1) copy.i = entry.i;
+      if (typeof entry.lv === 'number' && Number.isFinite(entry.lv)) copy.lv = entry.lv;
+      if (typeof entry.n === 'number' && Number.isFinite(entry.n)) copy.n = entry.n;
+      copy.t = num(entry.t, Date.now(), 0, Number.MAX_SAFE_INTEGER);
+      return copy;
+    });
+    const rawSince = Number(raw.since);
+    const since = Number.isFinite(rawSince) && rawSince > 0 && rawSince <= now ? rawSince : now;
+    const rawLastTick = Number(raw.lastTick);
+    const lastTick = Number.isFinite(rawLastTick) && rawLastTick > 0 ? rawLastTick : now;
+    return {
+      names: names,
+      since: since,
+      points: num(raw.points, 0, 0, 1e12),
+      water: num(raw.water, base.water, 0, 100),
+      nutrient: num(raw.nutrient, base.nutrient, 0, 100),
+      pests: Math.floor(num(raw.pests, 0, 0, 4)),
+      pestSlots: Array.isArray(raw.pestSlots) ? raw.pestSlots.filter(function (slot, i, arr) {
+        return Number.isInteger(slot) && slot >= 0 && slot < 4 && arr.indexOf(slot) === i;
+      }).slice(0, 4) : [],
+      actor: raw.actor === 1 ? 1 : 0,
+      acts: Math.floor(num(raw.acts, 0, 0, Number.MAX_SAFE_INTEGER)),
+      contributed: contributed,
+      log: log,
+      stageSeen: Math.floor(num(raw.stageSeen, 0, 0, STAGES.length - 1)),
+      streakActor: raw.streakActor === 0 || raw.streakActor === 1 ? raw.streakActor : -1,
+      streakAt: num(raw.streakAt, 0, 0, Number.MAX_SAFE_INTEGER),
+      lastTick: lastTick
+    };
+  }
+
+  let S = initial();
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const d = JSON.parse(raw);
+      S = sanitizeState(d);
+    }
+  } catch (e) { S = initial(); }
+  syncPestSlots();
+
+  let saveTimer = 0;
+  function save() {
+    if (online.active) return;
+    try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+  }
+  function saveSoon() {
+    if (online.active) return;
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(save, 1200);
+  }
+
+  /* ================= 成长模型 ================= */
+  function stageIndex() {
+    let i = 0;
+    for (let k = 0; k < STAGES.length; k++) if (S.points >= STAGES[k].need) i = k;
+    return i;
+  }
+  function stageProgress() {
+    const i = stageIndex();
+    if (i >= STAGES.length - 1) return 1;
+    const a = STAGES[i].need, b = STAGES[i + 1].need;
+    return clamp((S.points - a) / (b - a), 0, 1);
+  }
+  function fac(v) {
+    if (v <= 18) return 0.04;
+    if (v >= 62) return 1;
+    return 0.22 + 0.78 * (v - 18) / 44;
+  }
+  function growthPerMin() {
+    return 40 * fac(S.water) * fac(S.nutrient) * Math.max(0.16, 1 - 0.17 * S.pests);
+  }
+  function isSick() { return S.water <= 18 || S.nutrient <= 18; }
+
+  // 每只虫占据固定枝位，捉走一只时，其余小虫不会突然换位置。
+  function syncPestSlots() {
+    const saved = Array.isArray(S.pestSlots) ? S.pestSlots : [];
+    S.pestSlots = saved.filter(function (slot, i) {
+      return Number.isInteger(slot) && slot >= 0 && slot < 4 && saved.indexOf(slot) === i;
+    }).slice(0, S.pests);
+    for (let slot = 0; S.pestSlots.length < S.pests && slot < 4; slot++) {
+      if (!S.pestSlots.includes(slot)) S.pestSlots.push(slot);
+    }
+  }
+
+  function advanceGrowth(seconds) {
+    S.points += growthPerMin() / 60 * seconds;
+    S.water = clamp(S.water - seconds * 1.5 / 60 * (1 + 0.12 * S.pests), 0, 100);
+    S.nutrient = clamp(S.nutrient - seconds * 0.9 / 60, 0, 100);
+  }
+
+  function tick(offline) {
+    const now = Date.now();
+    let dt = (now - S.lastTick) / 1000;
+    if (!(dt > 0)) { S.lastTick = now; return 0; }
+    dt = Math.min(dt, 24 * 3600);
+
+    const before = S.points;
+    if (offline) {
+      let remaining = dt;
+      let pestClock = 0;
+      let newPests = 0;
+      while (remaining > 0) {
+        const step = Math.min(60, remaining);
+        advanceGrowth(step);
+        remaining -= step;
+        if (S.pests < 4) {
+          pestClock += step;
+          while (pestClock >= 300 && S.pests < 4) {
+            pestClock -= 300;
+            S.pests++;
+            newPests++;
+          }
+        }
+      }
+      if (newPests) addLog({ k: 'pest', n: newPests });
+    } else {
+      let remaining = dt;
+      while (remaining > 0) {
+        const step = Math.min(60, remaining);
+        advanceGrowth(step);
+        remaining -= step;
+        if (S.pests < 4 && Math.random() < step / 260) {
+          S.pests++;
+          addLog({ k: 'pest', n: 1 });
+          toast('几只小虫悄悄爬上了枝头');
+        }
+      }
+    }
+    S.lastTick = now;
+    return S.points - before;
+  }
+
+  /* ================= DOM ================= */
+  const treeEl = $('#tree');
+  const treeImg = $('#treeImg');
+  const bugLayer = $('#bugLayer');
+  const treeSway = $('#treeSway');
+  const logEl = $('#logList');
+  const toastEl = $('#toast');
+  const journalEl = $('#journal');
+  const journalBtn = $('#journalBtn');
+  const journalClose = $('#journalClose');
+
+  function setInert(el, hidden) {
+    if (hidden) el.setAttribute('inert', '');
+    else el.removeAttribute('inert');
+    el.setAttribute('aria-hidden', String(hidden));
+  }
+
+  function setJournal(open) {
+    const wasOpen = journalEl.classList.contains('open');
+    journalEl.classList.toggle('open', open);
+    journalBtn.setAttribute('aria-expanded', String(open));
+    if (open) journalClose.focus();
+    else if (wasOpen && journalEl.contains(document.activeElement)) journalBtn.focus();
+  }
+
+  function openOverlay(el, focusEl) {
+    el.classList.add('on');
+    setInert(el, false);
+    if (focusEl && typeof focusEl.focus === 'function') focusEl.focus();
+  }
+
+  function closeOverlay(el) {
+    el.classList.remove('on');
+    setInert(el, true);
+  }
+
+  function openModal() {
+    if (online.active) {
+      EL.nameA.value = S.names[online.role];
+      EL.nameB.value = S.names[1 - online.role];
+      EL.nameB.disabled = true;
+      EL.onlineNote.hidden = false;
+      EL.leaveRoom.hidden = false;
+      EL.openRoomBtn.hidden = true;
+    } else {
+      EL.nameA.value = S.names[0];
+      EL.nameB.value = S.names[1];
+      EL.nameB.disabled = false;
+      EL.onlineNote.hidden = true;
+      EL.leaveRoom.hidden = true;
+      EL.openRoomBtn.hidden = !onlineCapable;
+    }
+    openOverlay(EL.modal, EL.nameA);
+  }
+
+  function closeModal(restoreFocus) {
+    closeOverlay(EL.modal);
+    if (restoreFocus) $('#setBtn').focus();
+  }
+
+  const EL = {
+    days: $('#days'),
+    dateTop: $('#dateTop'),
+    plateNo: $('#plateNo'),
+    intimacy: $('#intimacy'),
+    stageChip: $('#stageChip'),
+    mood: $('#moodText'),
+    vWater: $('#v-water'), bWater: $('#b-water'), mWater: $('#m-water'),
+    vFert: $('#v-fert'), bFert: $('#b-fert'), mFert: $('#m-fert'),
+    vBug: $('#v-bug'), bBug: $('#b-bug'), mBug: $('#m-bug'),
+    bGrow: $('#b-grow'), vGrow: $('#v-grow'),
+    vRate: $('#v-rate'), vActs: $('#v-acts'),
+    cA: $('#c-a'), cB: $('#c-b'), cNa: $('#c-na'), cNb: $('#c-nb'),
+    cntWater: $('#cnt-water'), cntFert: $('#cnt-fert'), cntBug: $('#cnt-bug'),
+    veil: $('#veil'), vTitle: $('#vTitle'), vLine: $('#vLine'), vNo: $('#vNo'),
+    modal: $('#modal'), nameA: $('#nameA'), nameB: $('#nameB'),
+    onlineNote: $('#onlineNote'), leaveRoom: $('#leaveRoom'), openRoomBtn: $('#openRoomBtn'),
+    roomChip: $('#roomChip'), roomCodeLabel: $('#roomCodeLabel'),
+    roomModal: $('#roomModal'), joinCode: $('#joinCode'), roomMsg: $('#roomMsg'),
+    createRoom: $('#createRoom'), joinRoomBtn: $('#joinRoom'), localMode: $('#localMode'),
+    inviteModal: $('#inviteModal'), inviteCode: $('#inviteCode'), inviteLink: $('#inviteLink'),
+    inviteStatus: $('#inviteStatus'), shareLink: $('#shareLink'), copyCode: $('#copyCode'),
+    inviteClose: $('#inviteClose')
+  };
+
+  /* ================= 双人房间 ================= */
+  function inviteLinkFor(roomId) {
+    try {
+      if (typeof window.location === 'undefined' || !window.location) return '?room=' + roomId;
+      if (window.location.origin && window.location.origin !== 'null') {
+        return window.location.origin + window.location.pathname + '?room=' + encodeURIComponent(roomId);
+      }
+      return (window.location.href || '').split('?')[0] + '?room=' + encodeURIComponent(roomId);
+    } catch (e) { return '?room=' + roomId; }
+  }
+
+  function updateOnlineUi() {
+    if (document.body) document.body.classList.toggle('online-mode', online.active);
+    if (!online.active) {
+      EL.roomChip.hidden = true;
+      EL.roomChip.classList.remove('connected', 'offline');
+      $$('.person').forEach(function (btn) {
+        btn.classList.remove('partner-online', 'partner-offline');
+      });
+      return;
+    }
+    EL.roomChip.hidden = false;
+    EL.roomChip.classList.toggle('connected', online.connected);
+    EL.roomChip.classList.toggle('offline', !online.connected);
+    EL.roomCodeLabel.textContent = online.roomId;
+    EL.roomChip.setAttribute('aria-label', '房间 ' + online.roomId + (online.connected ? ' 已连接' : ' 重新连接中'));
+    $$('.person').forEach(function (btn) {
+      const role = +btn.dataset.actor;
+      const isOnline = !!online.presence.online[role];
+      btn.classList.toggle('partner-online', isOnline);
+      btn.classList.toggle('partner-offline', !isOnline);
+    });
+    EL.inviteCode.textContent = online.roomId;
+    EL.inviteLink.value = inviteLinkFor(online.roomId);
+    const partnerRole = 1 - online.role;
+    const partnerOnline = !!online.presence.online[partnerRole];
+    const bothOnline = partnerOnline && !!online.presence.online[online.role];
+    EL.inviteStatus.textContent = bothOnline
+      ? '两个人都到齐了，一起照顾它吧'
+      : partnerOnline
+        ? S.names[partnerRole] + ' 已经在线'
+        : '等待 ' + S.names[partnerRole] + ' 加入…';
+    EL.inviteStatus.classList.toggle('online', bothOnline);
+  }
+
+  function roomApi(path, body, token) {
+    if (!hasOnlineSupport) return Promise.reject(new Error('当前环境不支持联机'));
+    const headers = { 'Content-Type': 'application/json' };
+    if (token) headers.Authorization = 'Bearer ' + token;
+    return fetch(path, {
+      method: body === undefined ? 'GET' : 'POST',
+      headers: headers,
+      body: body === undefined ? undefined : JSON.stringify(body)
+    }).then(function (response) {
+      return response.json().catch(function () { return {}; }).then(function (data) {
+        if (!response.ok) {
+          const error = new Error(data.error || '请求失败，请稍后再试');
+          error.status = response.status;
+          error.code = data.code;
+          error.data = data;
+          throw error;
+        }
+        return data;
+      });
+    });
+  }
+
+  function applyRemoteState(payload) {
+    if (!online.active || !payload || !payload.state) return;
+    const version = Number(payload.version);
+    if (Number.isFinite(version) && version < online.version) return;
+    if (Number.isFinite(version)) online.version = version;
+    const prevPests = S.pests;
+    const prevStageSeen = S.stageSeen;
+    const wasInitialized = online.initialized;
+    S = sanitizeState(payload.state);
+    S.actor = online.role;
+    online.initialized = true;
+    render();
+    if (!wasInitialized) return;
+    if (S.pests > prevPests && !document.hidden) toast('几只小虫悄悄爬上了枝头');
+    if (S.stageSeen > prevStageSeen) {
+      online.pendingLevels.push(S.stageSeen);
+      flushPendingLevels();
+    }
+  }
+
+  function flushPendingLevels() {
+    if (!online.active || activeAction || document.hidden || !online.pendingLevels.length) return;
+    const level = online.pendingLevels[online.pendingLevels.length - 1];
+    online.pendingLevels.length = 0;
+    celebrate(level);
+  }
+
+  function connectOnlineEvents() {
+    if (!online.active || typeof EventSource !== 'function') return;
+    if (online.es) {
+      try { online.es.close(); } catch (e) {}
+      online.es = null;
+    }
+    const source = new EventSource('/api/rooms/' + encodeURIComponent(online.roomId) + '/events?token=' + encodeURIComponent(online.token));
+    online.es = source;
+    source.onopen = function () {
+      if (online.es !== source) return;
+      online.connected = true;
+      updateOnlineUi();
+    };
+    source.addEventListener('state', function (event) {
+      if (online.es !== source) return;
+      try { applyRemoteState(JSON.parse(event.data)); } catch (e) {}
+    });
+    source.addEventListener('presence', function (event) {
+      if (online.es !== source) return;
+      try {
+        const data = JSON.parse(event.data);
+        if (data && Array.isArray(data.online)) {
+          online.presence = { online: [!!data.online[0], !!data.online[1]] };
+          updateOnlineUi();
+        }
+      } catch (e) {}
+    });
+    source.onerror = function () {
+      if (online.es !== source) return;
+      online.connected = false;
+      updateOnlineUi();
+    };
+  }
+
+  function refreshOnlineState() {
+    if (!online.active) return;
+    roomApi('/api/rooms/' + encodeURIComponent(online.roomId) + '/state', undefined, online.token).then(function (data) {
+      if (!online.active) return;
+      if (data && data.presence && Array.isArray(data.presence.online)) {
+        online.presence = { online: [!!data.presence.online[0], !!data.presence.online[1]] };
+      }
+      applyRemoteState(data);
+      updateOnlineUi();
+    }).catch(function () {});
+  }
+
+  function startOnlineSession(session, snapshot) {
+    online.active = true;
+    online.roomId = session.roomId;
+    online.token = session.token;
+    online.role = session.role;
+    online.version = 0;
+    online.connected = false;
+    online.presence = { online: [false, false] };
+    online.initialized = false;
+    online.pendingLevels = [];
+    writeSession(session);
+    closeOverlay(EL.roomModal);
+    closeOverlay(EL.inviteModal);
+    closeModal(false);
+    cancelAction();
+    hideVeil();
+    S = initial();
+    S.actor = online.role;
+    treeSig = '';
+    logSig = '';
+    logEl.innerHTML = '';
+    if (snapshot && snapshot.state) applyRemoteState({ state: snapshot.state, version: snapshot.version });
+    if (document.body) document.body.classList.add('online-mode');
+    updateOnlineUi();
+    connectOnlineEvents();
+    refreshOnlineState();
+  }
+
+  function leaveOnlineRoom() {
+    if (!online.active) return;
+    if (online.es) {
+      try { online.es.close(); } catch (e) {}
+      online.es = null;
+    }
+    online.active = false;
+    online.connected = false;
+    online.roomId = '';
+    online.token = '';
+    online.version = 0;
+    online.initialized = false;
+    online.pendingLevels = [];
+    online.presence = { online: [false, false] };
+    clearSession();
+    closeOverlay(EL.inviteModal);
+    closeModal(false);
+    updateOnlineUi();
+    try {
+      const raw = localStorage.getItem(KEY);
+      S = raw ? sanitizeState(JSON.parse(raw)) : initial();
+    } catch (e) { S = initial(); }
+    treeSig = '';
+    logSig = '';
+    render();
+    toast('已回到本机模式');
+  }
+
+  function setRoomBusy(busy) {
+    [EL.createRoom, EL.joinRoomBtn, EL.localMode].forEach(function (button) {
+      button.disabled = !!busy;
+    });
+  }
+
+  function showRoomModal(message, prefill) {
+    if (!onlineCapable) return;
+    if (prefill && EL.joinCode) EL.joinCode.value = prefill;
+    if (message) EL.roomMsg.textContent = message;
+    openOverlay(EL.roomModal, EL.createRoom);
+  }
+
+  function createOnlineRoom() {
+    if (!onlineCapable || online.active) return;
+    EL.roomMsg.textContent = '';
+    setRoomBusy(true);
+    roomApi('/api/rooms', { name: '' }).then(function (data) {
+      setRoomBusy(false);
+      startOnlineSession({ roomId: data.roomId, token: data.token, role: data.role }, data);
+    }).catch(function (error) {
+      setRoomBusy(false);
+      EL.roomMsg.textContent = error.message || '创建失败，请确认服务已启动';
+    });
+  }
+
+  function joinOnlineRoom() {
+    if (!onlineCapable || online.active) return;
+    const code = String(EL.joinCode.value || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+    EL.joinCode.value = code;
+    if (code.length !== 6) {
+      EL.roomMsg.textContent = '房间码是 6 位字母数字';
+      return;
+    }
+    EL.roomMsg.textContent = '';
+    setRoomBusy(true);
+    roomApi('/api/rooms/' + encodeURIComponent(code) + '/join', { name: '' }).then(function (data) {
+      setRoomBusy(false);
+      startOnlineSession({ roomId: data.roomId, token: data.token, role: data.role }, data);
+    }).catch(function (error) {
+      setRoomBusy(false);
+      EL.roomMsg.textContent = error.message || '加入失败，检查一下房间码';
+    });
+  }
+
+  function legacyCopy(text, okMsg) {
+    try {
+      const area = document.createElement('textarea');
+      area.value = text;
+      area.setAttribute('readonly', '');
+      area.style.position = 'fixed';
+      area.style.opacity = '0';
+      document.body.appendChild(area);
+      area.select();
+      const ok = typeof document.execCommand === 'function' && document.execCommand('copy');
+      document.body.removeChild(area);
+      toast(ok ? okMsg : '复制失败，请长按手动复制');
+    } catch (e) { toast('复制失败，请长按手动复制'); }
+  }
+
+  function copyText(text, okMsg) {
+    if (typeof navigator !== 'undefined' && navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(okMsg); }, function () { legacyCopy(text, okMsg); });
+    } else {
+      legacyCopy(text, okMsg);
+    }
+  }
+
+  /* ================= 标本插画 ================= */
+  let bugSpots = [];
+  let bugMarkup = '';
+  let treeSig = '';
+
+  function mulberry32(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      let t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+
+  function leafArt(x, y, rot, s, col) {
+    return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(rot) + ') scale(' + s.toFixed(2) + ')">' +
+      '<path d="M0 0C6.6 -5.6 14 -5.6 20 0C14 5.6 6.6 5.6 0 0Z" fill="' + col + '" stroke="#6b7d57" stroke-width=".55"/>' +
+      '<path d="M1.8 0H17.4" stroke="#5f7050" stroke-width=".45" opacity=".55"/>' +
+      '</g>';
+  }
+  function flowerArt(x, y, rot, s) {
+    let p = '<g transform="translate(' + f1(x) + ' ' + f1(y) + ') rotate(' + f1(rot) + ') scale(' + s.toFixed(2) + ')">';
+    for (let i = 0; i < 5; i++) {
+      const a = i * 72 * Math.PI / 180;
+      p += '<ellipse cx="' + f1(Math.cos(a) * 5.3) + '" cy="' + f1(Math.sin(a) * 5.3) +
+        '" rx="4.7" ry="3.6" fill="' + (i % 2 ? '#d9a49a' : '#cf968c') + '" stroke="#b0705f" stroke-width=".5"/>';
+    }
+    return p + '<circle r="1.6" fill="#b8894a" stroke="#8a6231" stroke-width=".4"/></g>';
+  }
+  function fruitArt(x, y, r) {
+    return '<g transform="translate(' + f1(x) + ' ' + f1(y) + ')">' +
+      '<path d="M0 ' + f1(-r) + 'V' + f1(-r - 3) + '" stroke="#7a5233" stroke-width="1" stroke-linecap="round"/>' +
+      '<circle r="' + f1(r) + '" fill="#c67d55" stroke="#94512f" stroke-width=".7"/>' +
+      '<path d="M' + f1(-r * 0.5) + ' ' + f1(-r * 0.42) + 'a' + f1(r * 0.6) + ' ' + f1(r * 0.6) + ' 0 0 1 ' + f1(r * 0.5) + ' ' + f1(-r * 0.2) +
+        '" stroke="#e0a883" stroke-width=".9" fill="none" opacity=".8" stroke-linecap="round"/>' +
+      '</g>';
+  }
+  function bugArt(x, y, i) {
+    return '<g data-bug="' + i + '" data-slot="' + S.pestSlots[i] + '" role="button" tabindex="0" aria-label="捉走第' + (i + 1) + '只小虫" transform="translate(' + f1(x) + ' ' + f1(y) + ')">' +
+      '<circle class="bugHit" r="38"/>' +
+      '<circle class="bugHalo" r="17"/>' +
+      '<g class="bugBody" style="animation-delay:' + (i * 0.5).toFixed(1) + 's">' +
+      '<ellipse rx="6" ry="4.2" fill="#4a3226" stroke="#2c1d15" stroke-width=".6"/>' +
+      '<ellipse cx="-1.4" cy="-1.1" rx="2.9" ry="2" fill="#6b4b37"/>' +
+      '<path d="M-5.4 -3 L-9 -5.8 M-5.4 3 L-9 5.8" stroke="#3a271c" stroke-width="1" stroke-linecap="round"/>' +
+      '<circle cx="4" cy="-.9" r=".9" fill="#d8b37a"/>' +
+      '</g></g>';
+  }
+
+  function buildTree() {
+    syncPestSlots();
+    const lvl = stageIndex();
+    const prog = stageProgress();
+    const rnd = mulberry32(20240607 + lvl * 131);
+    const sick = isSick();
+    const LC = sick ? ['#a3a67f', '#949873', '#b3b58f'] : ['#8fa87a', '#7c9868', '#a9bf90'];
+
+    let out = '<defs>' +
+      '<linearGradient id="bark" x1="0" y1="0" x2="1" y2="1">' +
+        '<stop offset="0" stop-color="#7d5e42"/><stop offset=".58" stop-color="#5c412c"/><stop offset="1" stop-color="#452f1f"/>' +
+      '</linearGradient>' +
+      '<filter id="wash" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="26"/></filter>' +
+      '<filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7"/></filter>' +
+      '</defs>';
+
+    // 水彩底
+    out += '<ellipse cx="300" cy="' + (lvl === 0 ? 543 : (lvl <= 2 ? 470 : 320)) + '" rx="' + (lvl === 0 ? 82 : (lvl <= 2 ? 118 : 196)) + '" ry="' + (lvl === 0 ? 52 : (lvl <= 2 ? 128 : 158)) +
+      '" fill="#a9bb90" opacity="' + (lvl === 0 ? '.14' : '.18') + '" filter="url(#wash)"/>';
+    if (lvl >= 5) out += '<ellipse cx="300" cy="330" rx="150" ry="104" fill="#d9a097" opacity=".16" filter="url(#wash)"/>';
+
+    // 地平线与阴影
+    out += '<ellipse cx="300" cy="570" rx="118" ry="8" fill="#b7a17e" opacity=".42" filter="url(#soft)"/>';
+    out += '<path d="M124 568C186 563 240 566 300 566S412 563 476 567" stroke="#a89476" stroke-width="1.1" fill="none"/>';
+    for (let i = 0; i < 15; i++) {
+      const hx = 198 + i * 14 + (rnd() - 0.5) * 4;
+      out += '<path d="M' + f1(hx) + ' 571l-4.5 6.5" stroke="#a89476" stroke-width=".8" opacity=".45"/>';
+    }
+    // 草
+    for (let i = 0; i < 9; i++) {
+      const gx = 300 + (rnd() - 0.5) * 150;
+      const gh = 5 + rnd() * 8;
+      out += '<path d="M' + f1(gx) + ' 568q' + f1((rnd() - 0.5) * 3) + ' ' + f1(-gh * .6) + ' ' + f1((rnd() - 0.5) * 7) + ' ' + f1(-gh) +
+        '" stroke="#7d8f6a" stroke-width="1" fill="none" stroke-linecap="round" opacity=".7"/>';
+    }
+
+    bugSpots = [];
+
+    if (lvl === 0) {
+      out += '<ellipse cx="300" cy="563" rx="34" ry="6" fill="#b7a17e" opacity=".5" filter="url(#soft)"/>';
+      out += '<path d="M268 562c8-4 18-5 27-4 9 1 18 3 25 1 0 4-10 7-26 7s-26-2-26-4Z" fill="#c5ac82" opacity=".55"/>';
+      out += '<g transform="rotate(-12 303 550)">' +
+        '<ellipse cx="303" cy="550" rx="22" ry="14" fill="#d3b184" stroke="#8b6641" stroke-width="1.1"/>' +
+        '<path d="M290 545c8-5 18-5 26 0" stroke="#8b6641" stroke-width=".8" fill="none" opacity=".55"/>' +
+        '<ellipse cx="296" cy="544.5" rx="5.6" ry="3" fill="#f5e6c6" opacity=".9"/>' +
+        '<path d="M303 537c0-5.5 4.2-8.6 8.6-8.4-.2 4.4-3.4 7.6-8.6 8.4Z" fill="#9dbb85" stroke="#6b7d57" stroke-width=".6"/>' +
+        '</g>';
+      for (let i = 0; i < 3; i++) {
+        const px = 250 + i * 46 + (rnd() - 0.5) * 12;
+        out += '<ellipse cx="' + f1(px) + '" cy="' + f1(562 + rnd() * 5) + '" rx="' + f1(2 + rnd() * 3) + '" ry="' + f1(1.2 + rnd() * 1.6) + '" fill="#b9a281" opacity=".7"/>';
+      }
+      bugSpots.push({ x: 306, y: 548 });
+    } else if (lvl <= 2) {
+      const h = lvl === 1 ? 134 : 210;
+      const topY = 558 - h;
+      const bend = lvl === 1 ? 5 : 16;
+      out += '<path d="M300 562C' + f1(300 - bend * .6) + ' ' + f1(562 - h * .5) + ' ' + f1(300 + bend) + ' ' + f1(562 - h * .82) + ' ' + f1(302 + bend) + ' ' + f1(topY) +
+        '" stroke="url(#bark)" stroke-width="' + (lvl === 1 ? 4.4 : 6.8) + '" fill="none" stroke-linecap="round"/>';
+
+      if (lvl === 1) {
+        out += leafArt(302, topY + 5, -56, 1.15, LC[0]);
+        out += leafArt(302, topY + 5, 30, 1.2, LC[1]);
+        out += leafArt(299, topY + 74, 44, 0.82, LC[2]);
+      } else {
+        out += leafArt(305, topY + 7, -60, 1.35, LC[0]);
+        out += leafArt(305, topY + 7, 26, 1.42, LC[1]);
+        out += leafArt(297, topY + 92, 46, 1.12, LC[2]);
+        out += leafArt(297, topY + 92, -50, 1.06, LC[0]);
+        out += leafArt(310, topY + 156, 24, 0.96, LC[1]);
+        out += leafArt(310, topY + 156, -42, 0.9, LC[2]);
+      }
+      for (let i = 0; i < 4; i++) bugSpots.push({ x: 300 + (i % 2 ? 5 : -4), y: topY + 30 + i * (h * 0.22) });
+    } else {
+      const CFG = { 3: [3, 0.78], 4: [4, 0.88], 5: [5, 1], 6: [5, 1.06] };
+      const cfg = CFG[lvl] || CFG[3];
+      const depth = cfg[0];
+      const scale = cfg[1] * (0.95 + 0.1 * prog);
+      const segs = [];
+      const tips = [];
+      const mids = [];
+
+      function grow(x, y, ang, len, w, d) {
+        const bend = (rnd() - 0.5) * 0.32;
+        const cx = x + Math.cos(ang + bend) * len * 0.55;
+        const cy = y + Math.sin(ang + bend) * len * 0.55;
+        const ex = x + Math.cos(ang) * len;
+        const ey = y + Math.sin(ang) * len;
+        segs.push('<path d="M' + f1(x) + ' ' + f1(y) + 'Q' + f1(cx) + ' ' + f1(cy) + ' ' + f1(ex) + ' ' + f1(ey) +
+          '" stroke="url(#bark)" stroke-width="' + f1(w) + '" fill="none" stroke-linecap="round"/>');
+        if (d <= 0 || len < 13) { tips.push({ x: ex, y: ey, a: ang }); return; }
+        if (d <= 2 && rnd() < 0.55) {
+          const t = 0.5 + rnd() * 0.3;
+          mids.push({ x: x + Math.cos(ang + bend) * len * t, y: y + Math.sin(ang + bend) * len * t, a: ang });
+        }
+        const n = (d >= 3 && rnd() < 0.4) ? 3 : 2;
+        for (let i = 0; i < n; i++) {
+          const sp = (i - (n - 1) / 2) * (0.46 + rnd() * 0.26);
+          grow(ex, ey, ang + sp + (rnd() - 0.5) * 0.16, len * (0.66 + rnd() * 0.13), Math.max(1.2, w * 0.64), d - 1);
+        }
+      }
+      grow(300, 566, -Math.PI / 2 + (rnd() - 0.5) * 0.1, 132 * scale, 17 * scale, depth);
+
+      out += segs.join('');
+
+      const leafN = lvl >= 4 ? 3 : 2;
+      for (let i = 0; i < tips.length; i++) {
+        const t = tips[i];
+        for (let k = 0; k < leafN; k++) {
+          const rot = t.a * 180 / Math.PI + (k - (leafN - 1) / 2) * 46 + (rnd() - 0.5) * 26;
+          out += leafArt(t.x, t.y, rot, 0.68 + rnd() * 0.36, LC[(i + k) % 3]);
+        }
+      }
+      for (let i = 0; i < mids.length; i++) {
+        const t = mids[i];
+        for (let k = 0; k < 2; k++) {
+          const rot = t.a * 180 / Math.PI + (k ? 62 : -62) + (rnd() - 0.5) * 30;
+          out += leafArt(t.x, t.y, rot, 0.58 + rnd() * 0.28, LC[(i + k) % 3]);
+        }
+      }
+      if (lvl >= 5) {
+        for (let i = 0; i < tips.length; i++) {
+          if (rnd() < (lvl >= 6 ? 0.26 : 0.66)) {
+            const t = tips[i];
+            out += flowerArt(t.x + (rnd() - 0.5) * 12, t.y + (rnd() - 0.5) * 12, rnd() * 60, 0.78 + rnd() * 0.34);
+          }
+        }
+      }
+      if (lvl >= 6) {
+        for (let i = 0; i < tips.length; i++) {
+          if (rnd() < 0.38) {
+            const t = tips[i];
+            out += fruitArt(t.x + (rnd() - 0.5) * 10, t.y + 9 + rnd() * 7, 5 + rnd() * 2.2);
+          }
+        }
+      }
+      for (let i = 0; i < tips.length; i++) bugSpots.push(tips[i]);
+    }
+
+    bugMarkup = '';
+    if (S.pests > 0 && bugSpots.length) {
+      for (let i = 0; i < S.pests; i++) {
+        const idx = Math.floor((S.pestSlots[i] + 0.5) * bugSpots.length / 4) % bugSpots.length;
+        const sp = bugSpots[idx];
+        bugMarkup += bugArt(sp.x, sp.y + 6, i);
+      }
+    }
+
+    return out;
+  }
+
+  // 树是矢量重绘的瓶颈（满级 1500+ 节点，旋转时每帧重新栅格化），
+  // 所以把插画烘焙成一张位图再旋转，虫子保留为轻量矢量层。
+  function renderTree() {
+    syncPestSlots();
+    const sig = [stageIndex(), Math.round(stageProgress() * 40), S.pestSlots.join(','), isSick() ? 1 : 0].join('|');
+    if (sig === treeSig) return;
+    treeSig = sig;
+
+    const focusSlot = document.activeElement && bugLayer.contains(document.activeElement) ? document.activeElement.dataset.slot : null;
+    const markup = buildTree();
+    treeImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1320" viewBox="0 0 600 660">' + markup + '</svg>'
+    );
+    bugLayer.innerHTML = bugMarkup;
+    if (focusSlot != null) {
+      const nextFocus = $('[data-slot="' + focusSlot + '"]', bugLayer);
+      if (nextFocus) nextFocus.focus();
+      else if (!activeAction) $('.stamp[data-act="bug"]').focus();
+    }
+    treeImg.classList.toggle('sick', isSick());
+    bugLayer.classList.toggle('sick', isSick());
+  }
+
+  /* ================= 记录 ================= */
+  function addLog(e) {
+    e.t = Date.now();
+    S.log.unshift(e);
+    if (S.log.length > 40) S.log.length = 40;
+  }
+  function logText(e) {
+    const n = S.names[e.i] || 'TA';
+    switch (e.k) {
+      case 'water': return n + ' 舀了一瓢水，泥土泛起潮湿的香气';
+      case 'fert':  return n + ' 撒下一捧肥料，根须在土里伸了个懒腰';
+      case 'bug':   return n + ' 捉走了小虫，叶子重新舒展开';
+      case 'pest':  return typeof e.n === 'number' && e.n > 0
+        ? (e.n === 1 ? '一只小虫偷偷爬上了枝头' : e.n + ' 只小虫偷偷爬上了枝头')
+        : '几只小虫偷偷爬上了枝头';
+      case 'pair':  return '你们轮流照看它，树叶沙沙地响了两声';
+      case 'level': return '它长成了「' + (STAGES[e.lv] ? STAGES[e.lv].name : '') + '」';
+      default: return '';
+    }
+  }
+  let logSig = '';
+  function renderLog() {
+    const sig = S.log.length + '|' + (S.log[0] ? S.log[0].t + logText(S.log[0]) : '');
+    if (sig === logSig) return;
+    logSig = sig;
+    if (!S.log.length) {
+      logEl.innerHTML = '<li class="empty">还没有记录。<br>去给它浇第一瓢水吧。</li>';
+      return;
+    }
+    logEl.innerHTML = S.log.slice(0, 9).map(function (e) {
+      const d = new Date(e.t);
+      const hh = ('0' + d.getHours()).slice(-2);
+      const mm = ('0' + d.getMinutes()).slice(-2);
+      const text = logText(e).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; });
+      const kind = ['water', 'fert', 'bug', 'pest', 'pair', 'level'].includes(e.k) ? e.k : '';
+      return '<li class="lg-' + kind + '"><time>' + hh + ':' + mm + '</time><span>' + text + '</span></li>';
+    }).join('');
+  }
+
+  /* ================= 渲染 ================= */
+  function mood() {
+    if (S.pests > 0) return { t: '枝头有虫子，帮它捉掉', c: 'bad' };
+    if (S.water <= 18) return { t: '它渴了，土已经发干', c: 'bad' };
+    if (S.nutrient <= 18) return { t: '它饿了，叶子有点发软', c: 'bad' };
+    if (S.water < 45 || S.nutrient < 45) return { t: '还撑得住，但想被照顾', c: 'warn' };
+    return { t: '它正安静地站在光里', c: '' };
+  }
+
+  function render() {
+    const lvl = stageIndex();
+    const prog = stageProgress();
+    const m = mood();
+
+    EL.stageChip.textContent = STAGES[lvl].name;
+    EL.mood.textContent = m.t;
+    EL.mood.className = 'mood ' + m.c;
+    EL.plateNo.textContent = ('0' + (lvl + 1)).slice(-2);
+
+    EL.bWater.style.width = S.water + '%';
+    EL.vWater.textContent = Math.round(S.water);
+    EL.bFert.style.width = S.nutrient + '%';
+    EL.vFert.textContent = Math.round(S.nutrient);
+    EL.bBug.style.width = (S.pests / 4 * 100) + '%';
+    EL.vBug.textContent = S.pests;
+    EL.mWater.classList.toggle('low', S.water <= 25);
+    EL.mFert.classList.toggle('low', S.nutrient <= 25);
+    EL.mBug.classList.toggle('low', S.pests > 0);
+
+    EL.bGrow.style.width = (prog * 100) + '%';
+    EL.vGrow.textContent = Math.floor(prog * 100) + '%';
+    EL.vRate.textContent = growthPerMin().toFixed(1) + ' / 分';
+    EL.vActs.textContent = S.acts;
+
+    const days = Math.floor((Date.now() - S.since) / 86400000) + 1;
+    EL.days.textContent = days;
+    EL.intimacy.textContent = S.acts;
+
+    const tot = S.contributed.water[0] + S.contributed.water[1] +
+      S.contributed.fert[0] + S.contributed.fert[1] +
+      S.contributed.bug[0] + S.contributed.bug[1];
+    const ca = tot ? (S.contributed.water[0] + S.contributed.fert[0] + S.contributed.bug[0]) / tot : 0.5;
+    EL.cA.style.width = (ca * 100) + '%';
+    EL.cB.style.width = ((1 - ca) * 100) + '%';
+    EL.cNa.textContent = S.names[0] + ' ' + Math.round(ca * 100) + '%';
+    EL.cNb.textContent = S.names[1] + ' ' + Math.round((1 - ca) * 100) + '%';
+
+    EL.cntWater.textContent = '照料 ' + (S.contributed.water[0] + S.contributed.water[1]) + ' 次';
+    EL.cntFert.textContent = '照料 ' + (S.contributed.fert[0] + S.contributed.fert[1]) + ' 次';
+    EL.cntBug.textContent = '照料 ' + (S.contributed.bug[0] + S.contributed.bug[1]) + ' 次';
+
+    $$('.pname').forEach(function (n, i) { n.textContent = S.names[i]; });
+
+    renderTree();
+    renderLog();
+    renderToolControls();
+    updateOnlineUi();
+  }
+
+  /* ================= 动作 ================= */
+  let activeAction = null;
+  let resultTimer = 0;
+  const ACTIONS = {
+    water: { label: '浇水', working: '正在慢慢浇水…', done: '水分', amount: 32, points: 6 },
+    fert: { label: '施肥', working: '正在撒下养分…', done: '养分', amount: 28, points: 7 },
+    bug: { label: '捉虫', working: '轻轻兜住小虫…', done: '虫害', amount: -1, points: 9 }
+  };
+
+  function blockedReason(type) {
+    if (type === 'water' && S.water >= 96) return '土已经很湿了，先让它歇一歇';
+    if (type === 'fert' && S.nutrient >= 94) return '养分够了，留一点给下次';
+    if (type === 'bug' && S.pests <= 0) return '枝头干干净净，没有小虫';
+    return '';
+  }
+
+  function renderToolControls() {
+    $$('.stamp').forEach(function (button) {
+      const type = button.dataset.act;
+      const working = activeAction && activeAction.type === type;
+      const blocked = blockedReason(type);
+      button.disabled = !!activeAction;
+      button.setAttribute('aria-disabled', String(!!activeAction || !!blocked));
+      button.setAttribute('aria-busy', String(!!working));
+      button.classList.toggle('working', !!working);
+      button.title = blocked || (type === 'bug' ? '也可以直接点枝头的小虫' : ACTIONS[type].label);
+      const status = working ? ACTIONS[type].working : type === 'water'
+        ? (blocked ? '土壤湿润 · 暂不需要' : '水分 +' + Math.min(32, Math.round(100 - S.water)))
+        : type === 'fert' ? (blocked ? '养分充足 · 暂不需要' : '养分 +' + Math.min(28, Math.round(100 - S.nutrient)))
+        : (blocked ? '枝头很干净' : S.pests + ' 只小虫 · 轻点捕捉');
+      $('#status-' + type).textContent = status;
+    });
+    $$('.person').forEach(function (button) {
+      button.disabled = !!activeAction || online.active;
+      button.classList.toggle('active', +button.dataset.actor === S.actor);
+      button.setAttribute('aria-pressed', String(+button.dataset.actor === S.actor));
+    });
+    $$('#bugLayer [data-bug]').forEach(function (bug) {
+      bug.setAttribute('aria-disabled', String(!!activeAction));
+      bug.setAttribute('tabindex', activeAction ? '-1' : '0');
+    });
+    const pairReady = S.streakActor !== -1 && S.streakActor !== S.actor && Date.now() - S.streakAt < 120000;
+    const hint = online.active && !online.connected ? '网络断开，正在重新连接…'
+      : activeAction ? S.names[activeAction.actor] + '正在照顾它，等这一下完成'
+      : pairReady ? '轮到' + S.names[S.actor] + '接力了 · 照料可额外获得 22 成长'
+      : S.pests ? '枝头藏着小虫，也可以直接点它们'
+      : S.water < 45 ? '土有些干了，给它一壶水吧'
+      : S.nutrient < 45 ? '添一点养分，让新叶慢慢舒展'
+      : '两个人轮流照料，会让它长得更好';
+    if ($('#toolHint').textContent !== hint) $('#toolHint').textContent = hint;
+  }
+
+  function act(type, bugIndex) {
+    if (!ACTIONS[type] || activeAction) return;
+    if (online.active && !online.connected) {
+      toast('网络断开，正在重新连接…');
+      return;
+    }
+    if (!online.active) tick(false);
+    const reason = blockedReason(type);
+    if (reason) { toast(reason); render(); return; }
+    syncPestSlots();
+    const selectedBug = clamp(Number.isInteger(bugIndex) ? bugIndex : 0, 0, Math.max(0, S.pests - 1));
+    const action = {
+      id: (online.active ? 'r' + online.role : 'l') + '-' + Date.now().toString(36) + '-' + (++actionSeq).toString(36) + '-' + actionNonce(),
+      type: type, actor: S.actor, startedAt: Date.now(), started: performance.now(),
+      committed: false, paired: false, emitCarry: 0,
+      returnFocus: !!(document.activeElement && bugLayer.contains(document.activeElement)),
+      target: type === 'bug' ? bugSpot(selectedBug) : { x: 300, y: 566 },
+      pestSlot: type === 'bug' ? S.pestSlots[selectedBug] : null
+    };
+    activeAction = action;
+    playTool(action);
+    renderToolControls();
+  }
+
+  // 动作到达目标才结算；独立保存操作人、目标和定时器，避免串动作。
+  function commitAction(action) {
+    if (activeAction !== action || action.committed) return;
+    action.committed = true;
+    if (online.active) { sendOnlineAction(action); return; }
+    tick(false);
+    syncPestSlots();
+    const spec = ACTIONS[action.type];
+    let change;
+    if (action.type === 'water') {
+      change = Math.min(spec.amount, 100 - S.water);
+      S.water = clamp(S.water + spec.amount, 0, 100);
+    } else if (action.type === 'fert') {
+      change = Math.min(spec.amount, 100 - S.nutrient);
+      S.nutrient = clamp(S.nutrient + spec.amount, 0, 100);
+    } else {
+      if (!S.pests) return;
+      change = -1;
+      S.pestSlots = S.pestSlots.filter(function (slot) { return slot !== action.pestSlot; });
+      S.pests--;
+    }
+    S.contributed[action.type][action.actor]++;
+    S.points += spec.points;
+    S.acts++;
+    if (S.streakActor !== -1 && S.streakActor !== action.actor && action.startedAt - S.streakAt < 120000) {
+      S.points += 22;
+      action.paired = true;
+      addLog({ k: 'pair' });
+    }
+    S.streakActor = action.actor;
+    S.streakAt = action.startedAt;
+    addLog({ k: action.type, i: action.actor });
+    action.result = (change > 0 ? '+' : '−') + Math.round(Math.abs(change)) + ' ' + spec.done;
+    if (!document.hidden) {
+      showCareResult(action);
+      if (action.type === 'bug') fx('bug', action);
+      else soilFeedback(action);
+    }
+    save();
+    render();
+  }
+
+  function sendOnlineAction(action) {
+    const payload = { type: action.type, actionId: action.id };
+    if (action.type === 'bug') payload.pestSlot = action.pestSlot;
+    roomApi('/api/rooms/' + encodeURIComponent(online.roomId) + '/actions', payload, online.token).then(function (data) {
+      if (!online.active) return;
+      action.result = data.result || '';
+      action.paired = !!data.paired;
+      applyRemoteState({ state: data.state, version: data.version });
+      if (!document.hidden) {
+        showCareResult(action);
+        if (action.type === 'bug') fx('bug', action);
+        else soilFeedback(action);
+        if (data.paired && activeAction !== action) toast('两个人接力照顾 · 额外 +22 成长');
+      }
+    }).catch(function (error) {
+      if (online.active) {
+        if (error && error.data && error.data.state) {
+          applyRemoteState({ state: error.data.state, version: error.data.version });
+        }
+        toast((error && error.message) || '这一下没有同步成功，再试一次');
+        refreshOnlineState();
+      }
+    });
+  }
+
+  function finishAction() {
+    const action = activeAction;
+    if (!action) return;
+    commitAction(action);
+    cancelAction();
+    if (action.paired && !document.hidden) toast('两个人接力照顾 · 额外 +22 成长');
+    if (!document.hidden) checkLevel();
+    saveSoon();
+    render();
+    if (action.returnFocus && !document.hidden && !EL.veil.classList.contains('on')) {
+      ($('[data-bug]', bugLayer) || $('.stamp[data-act="bug"]')).focus();
+    }
+  }
+
+  function cancelAction() {
+    if (!activeAction) return;
+    clearTimeout(activeAction.impactTimer);
+    clearTimeout(activeAction.finishTimer);
+    TOOL_EL[activeAction.type].classList.remove('play');
+    activeAction = null;
+    $('#careTarget').classList.remove('on');
+    renderToolControls();
+  }
+
+  function showCareResult(action) {
+    const point = svgToScreen(action.target.x, action.target.y);
+    const result = $('#careResult');
+    result.textContent = action.result;
+    const padX = Math.min(65, window.innerWidth / 2);
+    result.style.left = clamp(point.x, padX, Math.max(padX, window.innerWidth - padX)) + 'px';
+    result.style.top = Math.max(Math.min(40, window.innerHeight / 2), point.y - 38) + 'px';
+    result.classList.remove('on');
+    void result.offsetWidth;
+    result.classList.add('on');
+    clearTimeout(resultTimer);
+    resultTimer = setTimeout(function () { result.classList.remove('on'); }, 1500);
+  }
+
+  function checkLevel() {
+    if (online.active) { flushPendingLevels(); return; }
+    if (activeAction) return;
+    const lvl = stageIndex();
+    if (lvl > S.stageSeen) {
+      S.stageSeen = lvl;
+      addLog({ k: 'level', lv: lvl });
+      celebrate(lvl);
+    }
+  }
+
+  /* ================= 提示 / 图章 ================= */
+  let toastTimer = 0;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('on'); }, 3000);
+  }
+
+  let veilTimer = 0;
+  let veilReturnFocus = null;
+  function celebrate(i) {
+    const st = STAGES[i];
+    EL.vTitle.textContent = st.name;
+    EL.vLine.textContent = st.line;
+    EL.vNo.textContent = 'PLATE ' + ('0' + (i + 1)).slice(-2);
+    EL.veil.classList.add('on');
+    setInert(EL.veil, false);
+    veilReturnFocus = null;
+    if (!document.hidden) {
+      veilReturnFocus = document.activeElement;
+      $('#vClose').focus();
+    }
+    petalRain(34);
+    clearTimeout(veilTimer);
+    veilTimer = setTimeout(hideVeil, 6500);
+  }
+  function hideVeil() {
+    EL.veil.classList.remove('on');
+    setInert(EL.veil, true);
+    clearTimeout(veilTimer);
+    if (veilReturnFocus && typeof veilReturnFocus.focus === 'function' && document.contains(veilReturnFocus) && !document.hidden) {
+      veilReturnFocus.focus();
+    }
+    veilReturnFocus = null;
+  }
+
+  /* ================= 纸屑与墨点 ================= */
+  const cv = $('#fx');
+  const ctx = cv.getContext('2d');
+  let W = 0, H = 0;
+  function resize() {
+    W = window.innerWidth; H = window.innerHeight;
+    // 粒子层按 1× 像素密度合成：柔边粒子不需要视网膜级，换来整帧合成成本减半
+    const dpr = Math.min(1, window.devicePixelRatio || 1);
+    cv.width = Math.floor(W * dpr); cv.height = Math.floor(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (window.innerWidth > 1080 && journalEl.classList.contains('open')) {
+      journalEl.classList.remove('open');
+      journalBtn.setAttribute('aria-expanded', 'false');
+    }
+  }
+  window.addEventListener('resize', resize);
+
+  const PS = [];
+  const PETAL_COL = ['rgba(201,143,132,.85)', 'rgba(217,164,154,.8)', 'rgba(176,128,116,.75)'];
+
+  function petalRain(n) {
+    if (motionPreference.matches) return;
+    for (let i = 0; i < n; i++) {
+      PS.push({
+        k: 'petal',
+        x: Math.random() * W,
+        y: -20 - Math.random() * H * 0.6,
+        vx: (Math.random() - 0.5) * 24,
+        vy: 40 + Math.random() * 55,
+        r: 2.2 + Math.random() * 2.2,
+        rot: Math.random() * 6.28,
+        vr: (Math.random() - 0.5) * 2,
+        col: PETAL_COL[(Math.random() * PETAL_COL.length) | 0],
+        life: 1,
+        fade: 0.05
+      });
+    }
+  }
+
+  // 把插画坐标换算成屏幕坐标，让特效落在树和土地上
+  function svgToScreen(sx, sy) {
+    const matrix = bugLayer.getScreenCTM();
+    if (matrix) {
+      const point = bugLayer.createSVGPoint();
+      point.x = sx; point.y = sy;
+      const screen = point.matrixTransform(matrix);
+      return { x: screen.x, y: screen.y, s: Math.hypot(matrix.a, matrix.b) };
+    }
+    const r = treeEl.getBoundingClientRect();
+    const s = Math.min(r.width / 600, r.height / 660);
+    return {
+      x: r.left + (r.width - 600 * s) / 2 + sx * s,
+      y: r.top + (r.height - 660 * s) + sy * s,
+      s: s
+    };
+  }
+
+  /* ================= 道具 ================= */
+  const TOOL_CFG = {
+    water: { width: 196, duration: 2200, start: 440, end: 1430, rate: 58 },
+    fert: { width: 184, duration: 2000, start: 500, end: 1320, rate: 34 },
+    bug: { width: 186, duration: 1500, impact: 600, start: 0, end: 0, rate: 0 }
+  };
+  const TOOL_EL = {
+    water: $('#tool-water'),
+    fert: $('#tool-fert'),
+    bug: $('#tool-bug')
+  };
+  function bugSpot(index) {
+    syncPestSlots();
+    const count = Math.max(1, S.pests);
+    const selected = clamp(Number.isInteger(index) ? index : 0, 0, count - 1);
+    const slot = S.pestSlots[selected] || 0;
+    const spot = bugSpots.length ? bugSpots[Math.floor((slot + 0.5) * bugSpots.length / 4) % bugSpots.length] : { x: 300, y: 470 };
+    return { x: spot.x, y: spot.y + 6 };
+  }
+
+  function positionTool(action) {
+    const el = TOOL_EL[action.type];
+    const svg = $('svg', el);
+    const cfg = TOOL_CFG[action.type];
+    const scale = Math.min(1, window.innerWidth / 620);
+    const target = svgToScreen(action.target.x, action.target.y);
+    const outletX = +svg.dataset.outletX / 180;
+    const outletY = +svg.dataset.outletY / 150;
+    let width = cfg.width * Math.max(.65, scale);
+    if (action.type === 'bug') {
+      width = Math.min(width, (target.x - 6) / outletX, (window.innerWidth - target.x - 6) / (1 - outletX),
+        (target.y - 6) / outletY * 180 / 150, (window.innerHeight - target.y - 6) / (1 - outletY) * 180 / 150);
+      width = Math.max(36, width);
+    }
+    const height = width * 150 / 180;
+    const lift = action.type === 'bug' ? 0 : Math.max(48, Math.min(92, target.s * 120));
+    const left = target.x - (+svg.dataset.outletX / 180) * width;
+    const top = target.y - lift - (+svg.dataset.outletY / 150) * height;
+    el.style.width = width + 'px';
+    el.style.height = height + 'px';
+    el.style.left = clamp(left, 5, window.innerWidth - width - 5) + 'px';
+    el.style.top = clamp(top, 5, window.innerHeight - height - 5) + 'px';
+    el.style.transformOrigin = (+svg.dataset.pivotX / 180 * 100) + '% ' + (+svg.dataset.pivotY / 150 * 100) + '%';
+    const ring = $('#careTarget');
+    ring.style.left = target.x + 'px';
+    ring.style.top = target.y + 'px';
+  }
+
+  function toolOutlet(action) {
+    const svg = $('svg', TOOL_EL[action.type]);
+    const point = svg.createSVGPoint();
+    point.x = +svg.dataset.outletX;
+    point.y = +svg.dataset.outletY;
+    const matrix = svg.getScreenCTM();
+    return matrix ? point.matrixTransform(matrix) : svgToScreen(action.target.x, action.target.y - 100);
+  }
+
+  function playTool(action) {
+    const el = TOOL_EL[action.type];
+    const cfg = TOOL_CFG[action.type];
+    action.duration = motionPreference.matches ? 700 : cfg.duration;
+    positionTool(action);
+    el.style.setProperty('--duration', action.duration + 'ms');
+    $('.stamp[data-act="' + action.type + '"]').style.setProperty('--duration', action.duration + 'ms');
+    el.classList.remove('play');
+    void el.offsetWidth;
+    el.classList.add('play');
+    $('#careTarget').dataset.kind = action.type;
+    $('#careTarget').classList.add('on');
+    // 水肥以首粒触地结算；后备定时器兼顾动画帧暂停或设备繁忙。
+    const impact = motionPreference.matches ? 350 : action.type === 'bug' ? cfg.impact : action.duration - 100;
+    action.impactTimer = setTimeout(function () { commitAction(action); }, impact);
+    action.finishTimer = setTimeout(function () { if (activeAction === action) finishAction(); }, action.duration);
+  }
+
+  function updateTool(now, dt) {
+    const action = activeAction;
+    if (!action) return;
+    positionTool(action);
+    if (motionPreference.matches) return;
+    const cfg = TOOL_CFG[action.type];
+    const elapsed = now - action.started;
+    if (elapsed < cfg.start || elapsed > cfg.end) return;
+    action.emitCarry += Math.min(dt, .05) * cfg.rate;
+    const count = Math.floor(action.emitCarry);
+    action.emitCarry -= count;
+    if (count) fx(action.type, action, count);
+  }
+
+  function soilFeedback(action) {
+    if (motionPreference.matches) return;
+    const base = svgToScreen(action.target.x, action.target.y);
+    for (let i = 0; i < 4; i++) {
+      PS.push({ k: 'blot', x: base.x + (Math.random() - .5) * base.s * 100, y: base.y,
+        r: 4 + Math.random() * 4, grow: 7 + Math.random() * 6,
+        col: action.type === 'water' ? 'rgba(92,116,120,.3)' : 'rgba(150,116,64,.26)', life: 1, fade: .42 });
+    }
+    if (action.type === 'fert') {
+      for (let i = 0; i < 6; i++) {
+        PS.push({ k: 'ink', x: base.x + (Math.random() - .5) * base.s * 90, y: base.y - Math.random() * 10,
+          vx: (Math.random() - .5) * 10, vy: -18 - Math.random() * 26, r: .8 + Math.random(),
+          col: 'rgba(176,134,74,.7)', life: 1, fade: .85 });
+      }
+    }
+  }
+
+  function fx(type, action, count) {
+    if (motionPreference.matches) return;
+    const base = svgToScreen(action.target.x, action.target.y);
+    if (type === 'water') {
+      const src = toolOutlet(action);
+      // 从壶嘴落下
+      for (let i = 0; i < count; i++) {
+        PS.push({
+          k: 'drop',
+          action: action,
+          x: src.x + (Math.random() - 0.5) * 10,
+          y: src.y + 3,
+          vx: (base.x - src.x) * 2 + (Math.random() - 0.5) * 30,
+          vy: 40 + Math.random() * 45,
+          r: 1.5 + Math.random() * 1.6,
+          ground: base.y + (Math.random() - 0.5) * 5,
+          life: 1, fade: 0.12
+        });
+      }
+    } else if (type === 'fert') {
+      // 颗粒从勺口撒进土里
+      const src = toolOutlet(action);
+      for (let i = 0; i < count; i++) {
+        PS.push({
+          k: 'granule',
+          action: action,
+          x: src.x + (Math.random() - 0.5) * 8,
+          y: src.y + 3,
+          vx: (base.x - src.x) * 2 + (Math.random() - 0.5) * 26,
+          vy: 26 + Math.random() * 34,
+          r: 1.4 + Math.random() * 1.3,
+          rot: Math.random() * 6.283,
+          vr: (Math.random() - 0.5) * 8,
+          ground: base.y - 1,
+          life: 1, fade: 0.1, bounced: false
+        });
+      }
+    } else {
+      // 使用点击时锁定的那只虫的位置，数量变化后也不会换目标。
+      const p = base;
+
+      PS.push({ k: 'swat', x: p.x, y: p.y, r: 2, col: 'rgba(51,41,30,.4)', life: 1, fade: 2.2 });
+      for (let i = 0; i < 12; i++) {
+        const ang = Math.random() * 6.283;
+        const sp = 30 + Math.random() * 80;
+        PS.push({
+          k: 'ink',
+          x: p.x, y: p.y,
+          vx: Math.cos(ang) * sp,
+          vy: Math.sin(ang) * sp - 20,
+          r: 0.8 + Math.random() * 1.4,
+          col: 'rgba(58,44,32,.85)',
+          life: 1, fade: 1.1
+        });
+      }
+      PS.push({
+        k: 'bugfly', x: p.x, y: p.y,
+        vx: 18 + Math.random() * 26, vy: -26,
+        rot: -0.4, ph: Math.random() * 6.283,
+        life: 1, fade: 0.5
+      });
+    }
+  }
+
+  /* ================= 风 ================= */
+  let wind = 0, windVel = 0;
+  let gustAt = 4 + Math.random() * 5;
+  let gustT = 99, gustStr = 0, gustDir = 1;
+
+  function updateWind(dt, t) {
+    const d = Math.min(dt, 0.034);
+    if (t > gustAt) {
+      gustAt = t + 7 + Math.random() * 11;
+      gustT = 0;
+      gustStr = 1.3 + Math.random() * 2.4;
+      gustDir = Math.random() < 0.8 ? 1 : -1;
+    }
+    let gust = 0;
+    if (gustT < 6) {
+      gustT += d;
+      let e;
+      if (gustT < 1.1) e = gustT / 1.1;
+      else if (gustT < 2.5) e = 1;
+      else e = Math.max(0, 1 - (gustT - 2.5) / 2.4);
+      gust = gustStr * e * gustDir;
+    }
+    const breeze = 0.45 + 0.3 * Math.sin(t * 0.27) + 0.15 * Math.sin(t * 0.63 + 1.1);
+    const target = breeze + gust;
+    windVel += (target - wind) * 15 * d - windVel * 6.2 * d;
+    wind += windVel * d;
+  }
+
+  function spawnLeaf() {
+    const p = svgToScreen(210 + Math.random() * 180, 250 + Math.random() * 160);
+    PS.push({
+      k: 'leaf',
+      x: p.x,
+      y: p.y,
+      vx: 24 + Math.random() * 44,
+      vy: 6 + Math.random() * 16,
+      r: 2.4 + Math.random() * 1.9,
+      rot: Math.random() * 6.283,
+      vr: (Math.random() - 0.5) * 5.5,
+      col: Math.random() < 0.55 ? 'rgba(143,168,122,.92)' : 'rgba(124,152,104,.92)',
+      life: 1, fade: 0.2
+    });
+  }
+
+  let lastFrame = 0, fxAcc = 0;
+  function frame(now) {
+    if (W !== window.innerWidth || H !== window.innerHeight) resize();
+    if (!lastFrame) lastFrame = now;
+    const rawDt = Math.min(60, now - lastFrame) / 1000;
+    lastFrame = now;
+    const t = now / 1000;
+
+    if (!motionPreference.matches) updateWind(rawDt, t);
+    treeSway.style.transform = motionPreference.matches ? 'none' : 'rotate(' + wind.toFixed(2) + 'deg)';
+    updateTool(now, rawDt);
+
+    // 纸屑层最多 60fps（120Hz 屏上隔帧画），避免多余重绘
+    fxAcc += rawDt;
+    if (fxAcc < 0.0135) { requestAnimationFrame(frame); return; }
+    const dt = fxAcc;
+    fxAcc = 0;
+    const windPush = wind * 11;
+
+    ctx.clearRect(0, 0, W, H);
+    ctx.lineCap = 'round';
+
+    if (!motionPreference.matches && Math.random() < dt * 0.7 && PS.length < 200) petalRain(1);
+    if (!motionPreference.matches && gustT < 2.4 && gustStr > 0 && Math.random() < dt * 1.7 && PS.length < 220) spawnLeaf();
+
+    for (let i = PS.length - 1; i >= 0; i--) {
+      const p = PS[i];
+      p.life -= dt * (p.fade || 0.3);
+      if (p.life <= 0 || p.y > H + 80 || p.x > W + 120 || p.x < -120) { PS.splice(i, 1); continue; }
+      const a = clamp(p.life, 0, 1);
+
+      if (p.k === 'petal') {
+        p.vy += 5 * dt;
+        p.x += p.vx * dt + Math.sin(t * 1.3 + p.rot) * 13 * dt + windPush * 0.9 * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.52, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.restore();
+      } else if (p.k === 'leaf') {
+        p.x += (p.vx + windPush * 1.5) * dt;
+        p.y += (p.vy + 9) * dt;
+        p.rot += p.vr * dt;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r * 1.55, p.r * 0.6, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(94,112,80,.5)';
+        ctx.lineWidth = 0.6;
+        ctx.beginPath();
+        ctx.moveTo(-p.r * 1.3, 0);
+        ctx.lineTo(p.r * 1.3, 0);
+        ctx.stroke();
+        ctx.restore();
+      } else if (p.k === 'drop') {
+        p.vy += 320 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        if (p.y >= p.ground) {
+          if (p.action) commitAction(p.action);
+          PS.push({ k: 'ripple', x: p.x, y: p.ground, r: 2, vr: 30 + Math.random() * 18, life: 1, fade: 1.5, col: 'rgba(96,126,138,.5)' });
+          PS.splice(i, 1);
+          continue;
+        }
+        if (p.y > H + 30) { PS.splice(i, 1); continue; }
+        ctx.globalAlpha = a * 0.9;
+        ctx.fillStyle = '#6f8f9c';
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r * 0.78, p.r * 1.9, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = a * 0.65;
+        ctx.fillStyle = '#dfeef1';
+        ctx.beginPath();
+        ctx.ellipse(p.x - p.r * 0.2, p.y - p.r * 0.55, p.r * 0.22, p.r * 0.42, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (p.k === 'ripple') {
+        p.r += (p.vr || 32) * dt;
+        ctx.globalAlpha = a * 0.55;
+        ctx.strokeStyle = p.col;
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.3, 0, 0, 6.2832);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else if (p.k === 'blot') {
+        p.r += (p.grow || 12) * dt;
+        ctx.globalAlpha = a * 0.5;
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.ellipse(p.x, p.y, p.r, p.r * 0.28, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      } else if (p.k === 'granule') {
+        p.vy += 300 * dt;
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.rot += p.vr * dt;
+        if (p.y >= p.ground) {
+          if (p.action) commitAction(p.action);
+          if (!p.bounced) {
+            p.bounced = true;
+            p.y = p.ground;
+            p.vy *= -0.3;
+            p.vx *= 0.6;
+          } else {
+            p.y = p.ground;
+            p.vy = 0;
+            p.vx *= 0.72;
+            p.life -= dt * 0.65;
+          }
+        }
+        ctx.save();
+        ctx.globalAlpha = clamp(p.life, 0, 1);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = '#8a6642';
+        ctx.strokeStyle = '#5f4530';
+        ctx.lineWidth = 0.5;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, p.r, p.r * 0.72, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.stroke();
+        ctx.restore();
+      } else if (p.k === 'bugfly') {
+        p.vy -= 26 * dt;
+        p.x += (p.vx + Math.sin(t * 9 + p.ph) * 22) * dt;
+        p.y += p.vy * dt;
+        ctx.save();
+        ctx.globalAlpha = a;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot + Math.sin(t * 10) * 0.3);
+        ctx.fillStyle = '#4a3226';
+        ctx.strokeStyle = '#3a271c';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, 4, 2.8, 0, 0, 6.2832);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(-2.6, -1.4); ctx.lineTo(-5.6, -4);
+        ctx.moveTo(2.6, -1.4); ctx.lineTo(5.6, -4);
+        ctx.stroke();
+        ctx.restore();
+      } else if (p.k === 'swat') {
+        p.r += 90 * dt;
+        ctx.globalAlpha = a * 0.55;
+        ctx.strokeStyle = p.col;
+        ctx.lineWidth = 1.1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      } else {
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vy += 40 * dt;
+        ctx.globalAlpha = a * 0.85;
+        ctx.fillStyle = p.col;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+        ctx.fill();
+        ctx.globalAlpha = 1;
+      }
+    }
+
+    requestAnimationFrame(frame);
+  }
+
+  /* ================= 事件 ================= */
+  $$('.stamp').forEach(function (b) {
+    b.addEventListener('click', function () { act(b.dataset.act); });
+  });
+
+  bugLayer.addEventListener('click', function (event) {
+    const bug = event.target.closest('[data-bug]');
+    if (bug) act('bug', +bug.dataset.bug);
+  });
+  bugLayer.addEventListener('keydown', function (event) {
+    const bug = event.target.closest('[data-bug]');
+    if (bug && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      act('bug', +bug.dataset.bug);
+    }
+  });
+
+  $$('.person').forEach(function (p) {
+    p.addEventListener('click', function () {
+      if (activeAction || online.active) return;
+      S.actor = +p.dataset.actor;
+      renderToolControls();
+      saveSoon();
+      toast('现在由 ' + S.names[S.actor] + ' 来照顾它');
+    });
+  });
+
+  $('#vClose').addEventListener('click', hideVeil);
+  EL.veil.addEventListener('click', function (e) { if (e.target === EL.veil) hideVeil(); });
+
+  journalBtn.addEventListener('click', function () {
+    setJournal(!journalEl.classList.contains('open'));
+  });
+  journalClose.addEventListener('click', function () { setJournal(false); });
+  document.addEventListener('click', function (event) {
+    if (!journalEl.classList.contains('open')) return;
+    if (journalEl.contains(event.target) || journalBtn.contains(event.target)) return;
+    setJournal(false);
+  });
+  document.addEventListener('keydown', function (event) {
+    if (event.key !== 'Escape') return;
+    if (EL.modal.classList.contains('on')) { closeModal(true); return; }
+    if (EL.inviteModal.classList.contains('on')) { closeOverlay(EL.inviteModal); return; }
+    if (EL.veil.classList.contains('on')) { hideVeil(); return; }
+    if (journalEl.classList.contains('open')) setJournal(false);
+  });
+
+  $('#setBtn').addEventListener('click', openModal);
+  EL.modal.addEventListener('click', function (e) {
+    if (e.target === EL.modal) closeModal(true);
+  });
+  $('#saveNames').addEventListener('click', function () {
+    if (online.active) {
+      const own = EL.nameA.value.trim();
+      if (!own) { toast('名字不能为空'); return; }
+      const finalName = own.slice(0, 8);
+      closeModal(true);
+      roomApi('/api/rooms/' + encodeURIComponent(online.roomId) + '/name', { name: finalName }, online.token)
+        .then(function (data) {
+          logSig = '';
+          applyRemoteState(data);
+          toast('以后就这样叫了');
+        })
+        .catch(function (error) { toast(error.message || '名字没有保存成功'); });
+      return;
+    }
+    const a = EL.nameA.value.trim();
+    const b = EL.nameB.value.trim();
+    if (a) S.names[0] = a.slice(0, 8);
+    if (b) S.names[1] = b.slice(0, 8);
+    closeModal(true);
+    logSig = '';
+    save();
+    render();
+    toast('以后就这样叫了');
+  });
+  EL.openRoomBtn.addEventListener('click', function () {
+    closeModal(false);
+    EL.roomMsg.textContent = '';
+    EL.joinCode.value = inviteRoomFromUrl || '';
+    showRoomModal('', inviteRoomFromUrl || '');
+  });
+  EL.leaveRoom.addEventListener('click', leaveOnlineRoom);
+  $('#resetBtn').addEventListener('click', function () {
+    const prompt = online.active
+      ? '重新种一棵树？你们两个人的成长和记录都会清零。'
+      : '重新种一棵树？现在的成长和记录都会清零。';
+    if (!window.confirm(prompt)) return;
+    if (online.active) {
+      closeModal(true);
+      roomApi('/api/rooms/' + encodeURIComponent(online.roomId) + '/reset', {}, online.token)
+        .then(function (data) {
+          cancelAction();
+          clearTimeout(resultTimer);
+          clearTimeout(toastTimer);
+          hideVeil();
+          $('#careResult').classList.remove('on');
+          PS.length = 0;
+          treeSig = ''; logSig = '';
+          applyRemoteState(data);
+          toast('新的种子已经埋好了');
+        })
+        .catch(function (error) { toast(error.message || '重置没有同步成功'); });
+      return;
+    }
+    cancelAction();
+    clearTimeout(resultTimer);
+    clearTimeout(saveTimer);
+    clearTimeout(toastTimer);
+    hideVeil();
+    $('#careResult').classList.remove('on');
+    PS.length = 0;
+    const names = S.names.slice();
+    S = initial();
+    S.names = names;
+    closeModal(true);
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    treeSig = ''; logSig = '';
+    const planted = new Date(S.since);
+    EL.dateTop.textContent = planted.getFullYear() + '.' + ('0' + (planted.getMonth() + 1)).slice(-2) + '.' + ('0' + planted.getDate()).slice(-2);
+    render();
+    save();
+    toast('新的种子已经埋好了');
+  });
+
+  EL.createRoom.addEventListener('click', createOnlineRoom);
+  EL.joinRoomBtn.addEventListener('click', joinOnlineRoom);
+  EL.joinCode.addEventListener('keydown', function (event) {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      joinOnlineRoom();
+    }
+  });
+  EL.joinCode.addEventListener('input', function () {
+    EL.joinCode.value = EL.joinCode.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  });
+  EL.localMode.addEventListener('click', function () {
+    closeOverlay(EL.roomModal);
+    toast('先在本机慢慢养它');
+  });
+  EL.roomChip.addEventListener('click', function () {
+    if (!online.active) return;
+    updateOnlineUi();
+    openOverlay(EL.inviteModal, EL.shareLink);
+  });
+  EL.inviteClose.addEventListener('click', function () { closeOverlay(EL.inviteModal); });
+  EL.inviteModal.addEventListener('click', function (e) {
+    if (e.target === EL.inviteModal) closeOverlay(EL.inviteModal);
+  });
+  EL.inviteCode.addEventListener('click', function () {
+    if (online.active) copyText(online.roomId, '房间码已复制');
+  });
+  EL.inviteCode.addEventListener('keydown', function (event) {
+    if (online.active && (event.key === 'Enter' || event.key === ' ')) {
+      event.preventDefault();
+      copyText(online.roomId, '房间码已复制');
+    }
+  });
+  EL.copyCode.addEventListener('click', function () {
+    if (online.active) copyText(online.roomId, '房间码已复制');
+  });
+  EL.shareLink.addEventListener('click', function () {
+    if (!online.active) return;
+    const url = inviteLinkFor(online.roomId);
+    if (typeof navigator !== 'undefined' && typeof navigator.share === 'function') {
+      navigator.share({
+        title: '一起养一棵树',
+        text: '来和我一起照顾我们的树吧，房间码 ' + online.roomId,
+        url: url
+      }).catch(function () {});
+    } else {
+      copyText(url, '邀请链接已复制');
+    }
+  });
+
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) { finishAction(); save(); }
+    else {
+      if (online.active) {
+        refreshOnlineState();
+      } else {
+        tick(false);
+        checkLevel();
+      }
+      render();
+    }
+  });
+  window.addEventListener('pagehide', function () { finishAction(); save(); });
+  window.addEventListener('beforeunload', function () { finishAction(); save(); });
+
+  /* ================= 启动 ================= */
+  function fmtDur(sec) {
+    if (sec < 90) return Math.round(sec) + ' 秒';
+    if (sec < 3600) return Math.round(sec / 60) + ' 分钟';
+    const h = Math.floor(sec / 3600);
+    const m = Math.round((sec % 3600) / 60);
+    return h + ' 小时' + (m ? ' ' + m + ' 分' : '');
+  }
+
+  (function init() {
+    if (onlineCapable) {
+      const session = readSession();
+      if (session && (!inviteRoomFromUrl || inviteRoomFromUrl === session.roomId)) {
+        startOnlineSession(session);
+      } else if (inviteRoomFromUrl) {
+        showRoomModal('房间码已填好，点“加入”就可以一起养', inviteRoomFromUrl);
+      } else if (session) {
+        showRoomModal('要加入新的树吗？', inviteRoomFromUrl);
+      } else {
+        showRoomModal();
+      }
+    }
+
+    let away = 0;
+    let gained = 0;
+    if (!online.active) {
+      away = (Date.now() - S.lastTick) / 1000;
+      gained = tick(true);
+    }
+
+    const d = new Date(S.since);
+    EL.dateTop.textContent = d.getFullYear() + '.' +
+      ('0' + (d.getMonth() + 1)).slice(-2) + '.' + ('0' + d.getDate()).slice(-2);
+
+    if (!online.active && away > 300) {
+      setTimeout(function () {
+        toast('你离开了 ' + fmtDur(away) + '，它自己长了一点，也有点渴了');
+      }, 900);
+    } else if (!online.active && gained > 20) {
+      setTimeout(function () { toast('它又长大了一点'); }, 700);
+    }
+
+    resize();
+    $$('.person').forEach(function (x) {
+      x.classList.toggle('active', +x.dataset.actor === S.actor);
+    });
+    render();
+    save();
+    requestAnimationFrame(frame);
+    setInterval(function () {
+      if (!online.active) tick(false);
+      checkLevel();
+      render();
+    }, 1000);
+    setInterval(save, 5000);
+  })();
+
+})();
+</script>
+</body>
+</html>
